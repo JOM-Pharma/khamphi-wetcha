@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style id="kv-nav">
+    .kv-nav{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;font-family:'Noto Sans Thai',-apple-system,system-ui,sans-serif}
+    .kv-nav a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid #cfc6b4;
+      background:#fbf8f1;color:#1c1b18;text-decoration:none;font-size:.85rem;font-weight:600;
+      box-shadow:0 4px 14px rgba(28,27,24,.14);transition:.15s}
+    .kv-nav a:hover{background:#1c1b18;color:#f4f1ea;border-color:#1c1b18}
+    @media print{.kv-nav{display:none}}
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>คัมภีร์โรคนิทาน — การวินิจฉัยโรคตามเวชกรรมไทยและการเปรียบเทียบเชิงแนวคิด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Non-Latin Thai first per design_foundation) */
+      --font-headline: 'Noto Serif Thai', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans Thai', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #3f5e42;
+      --warning: #8a6220;
+      --focus: #1c1b18;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.22;
+      font-style: normal;
+    }
+
+    .display {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-xs);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin-top: var(--space-sm);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      letter-spacing: 0;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Quick Jump Index Bar */
+    .chapter-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .index-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+    .index-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Section framing */
+    .chapter {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .chapter-header {
+      max-width: 72ch;
+    }
+
+    /* Washi spine cards (Kiln signature treatment 2) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Two-column asymmetric layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Caution / Conceptual boundary banner */
+    .boundary-note {
+      background: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .boundary-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      font-size: var(--subhead-size);
+    }
+
+    /* Interactive Controls & Buttons (Kiln: 2px radius, sumi/outline, no pills) */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--secondary[aria-pressed="true"],
+    .btn--secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn--cinnabar[aria-pressed="true"],
+    .btn--cinnabar.is-active {
+      background: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+
+    /* Interactive Specimen Panel */
+    .specimen-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+    .tag--urgent {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Tables (Kiln: 1px sumi rule above/below header, linen rule between rows) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    table.kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      vertical-align: bottom;
+    }
+    table.kiln-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    table.kiln-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.kiln-table tbody tr.is-interactive {
+      cursor: pointer;
+    }
+    table.kiln-table tbody tr.is-interactive:hover {
+      background-color: var(--surface-container-low);
+    }
+    table.kiln-table tbody tr.is-selected {
+      background-color: var(--surface-container);
+    }
+
+    /* SVG Schematics */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover {
+      opacity: 0.85;
+    }
+
+    /* Search & Filter Inputs */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    /* Element Grid Cards inside Encyclopedia */
+    .element-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .element-tile {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .element-tile:hover {
+      background: var(--surface-container-high);
+    }
+    .element-tile[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-left-color: var(--tertiary);
+    }
+    .element-tile[aria-pressed="true"] .tile-sub {
+      color: var(--outline-variant);
+    }
+    .tile-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .tile-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Collapsible details */
+    details.kiln-details {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    details.kiln-details summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--secondary);
+    }
+    details.kiln-details[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Clinical Case Check */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      background: var(--background);
+      border-left: var(--rule-sumi-left);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--tertiary);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container query for specimen inner layout */
+    .specimen-wrapper { container-type: inline-size; }
+    @container (min-width: 560px) {
+      .specimen-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+    @container (max-width: 559px) {
+      .specimen-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .split-layout,
+      .split-equal,
+      .filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>  <nav class="kv-nav" aria-label="ทางลัด">
+    <a href="./">← คัมภีร์เวช</a>
+    <a href="assets/rok-nithan-summary.jpg" target="_blank" rel="noopener">สรุปหลัก (ภาพ)</a>
+    <a href="atlas-roknithan.html">สไลด์ 15 ภาพ</a>
+    <a href="thatu-taek-balance.html">การ์ตูน 12 ภาพ</a>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <span class="kicker">เวชกรรมแผนไทย × พยาธิสรีรวิทยาปัจจุบัน · บทสำรวจเชิงเปรียบเทียบ</span>
+        <h1 class="display">คัมภีร์โรคนิทาน</h1>
+        <p class="subhead-moss">กรอบแนวคิดการวิเคราะห์ความเสียสมดุลของธาตุทั้งสี่ การดำเนินโรค และข้อควรระวังในการเทียบเคียงกับวิทยาศาสตร์การแพทย์สมัยใหม่</p>
+        <p class="prose" style="margin-top: var(--space-md);">
+          คัมภีร์โรคนิทานมิได้เป็นเพียงตำรารวบรวมชื่อโรคหรืออาการเจ็บป่วย แต่เป็นกรอบแนวคิดแบบองค์รวมในการวิเคราะห์มูลเหตุแห่งโรค ความเสื่อมของร่างกาย และการพยากรณ์โรค ผ่านความสัมพันธ์ของ <strong>ปถวีธาตุ อาโปธาตุ วาโยธาตุ และเตโชธาตุ</strong> ตั้งแต่ระยะเริ่มต้นจนถึงภาวะรุนแรง
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="หมวดคัมภีร์โรคนิทาน">โรคนิทาน</div>
+    </header>
+
+    <!-- QUICK ORIENTATION INDEX -->
+    <nav class="chapter-index" aria-label="สารบัญเนื้อหา">
+      <a class="index-link" href="#ch-1"><span class="mono-num">01</span> สมดุลธาตุและหลัก 4 สภาวะ</a>
+      <a class="index-link" href="#ch-2"><span class="mono-num">02</span> มรณะ: โบราณโรค vs ปัจจุบันโรค</a>
+      <a class="index-link" href="#ch-3"><span class="mono-num">03</span> เตโชธาตุเดือน 5–7 และลมทั้ง 6</a>
+      <a class="index-link" href="#ch-4"><span class="mono-num">04</span> วาโยธาตุเดือน 8–10 (หลายระบบ)</a>
+      <a class="index-link" href="#ch-5"><span class="mono-num">05</span> อาโปธาตุ 12 และ ปถวีธาตุ 20</a>
+      <a class="index-link" href="#ch-6"><span class="mono-num">06</span> ทบทวนวิจารณญาณทางคลินิก</a>
+    </nav>
+
+    <!-- OVERVIEW METRICS + CORE BOUNDARY -->
+    <section aria-label="โครงสร้างธาตุทั้งสี่">
+      <div class="card-grid">
+        <article class="washi-card">
+          <span class="kicker">โครงสร้างและความมั่นคง</span>
+          <div class="value">ปถวีธาตุ <span class="mono-num">20</span></div>
+          <p class="note">เทียบเชิงหน้าที่: เนื้อเยื่อ โครงสร้าง อวัยวะ · ระยะท้ายคงเหลือ: หทยัง (หัวใจ)</p>
+        </article>
+        <article class="washi-card washi-card--moss">
+          <span class="kicker">ความชุ่มชื้นและของเหลว</span>
+          <div class="value">อาโปธาตุ <span class="mono-num">12</span></div>
+          <p class="note">เทียบเชิงหน้าที่: สารน้ำ เลือด สารคัดหลั่ง · ระยะท้ายคงเหลือ: น้ำลาย</p>
+        </article>
+        <article class="washi-card">
+          <span class="kicker">การเคลื่อนไหวและการขับเคลื่อน</span>
+          <div class="value">วาโยธาตุ <span class="mono-num">6</span></div>
+          <p class="note">เทียบเชิงหน้าที่: การหายใจ ไหลเวียน ทางเดินอาหาร ประสาท · ระยะท้าย: ลมหายใจ</p>
+        </article>
+        <article class="washi-card washi-card--cinnabar">
+          <span class="kicker">ความร้อนและการแปรสภาพ</span>
+          <div class="value">เตโชธาตุ <span class="mono-num">4</span></div>
+          <p class="note">เทียบเชิงหน้าที่: อุณหภูมิ เมแทบอลิซึม การอักเสบ · ระยะท้าย: ความอุ่นร่างกาย</p>
+        </article>
+      </div>
+
+      <div class="boundary-note" style="margin-top: var(--space-lg);">
+        <h2 class="boundary-title">หลักการสำคัญ: เปรียบเทียบเชิงแนวคิดและหน้าที่ ไม่ใช่การแปลตรงตัว</h2>
+        <p class="prose">
+          คำอธิบายตามคัมภีร์ไม่ได้มีความหมายตรงกับศัพท์ทางกายวิภาคศาสตร์หรือพยาธิวิทยาสมัยใหม่แบบหนึ่งต่อหนึ่ง <strong>“ธาตุแตก”</strong> ไม่เท่ากับการแตกฉีกขาดของอวัยวะ (Rupture) หรือภาวะอวัยวะล้มเหลวหลายระบบ (MODS) โดยอัตโนมัติ <strong>“ธาตุพิการ”</strong> ไม่เท่ากับ Organ Failure โดยตรง และธาตุทั้งสี่ไม่ได้หมายถึงเนื้อเยื่อ สารน้ำ ระบบประสาท หรือการเผาผลาญเพียงอย่างเดียว
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: HOMEOSTASIS & 4 STATES -->
+    <section id="ch-1" class="chapter reveal">
+      <div class="chapter-header">
+        <span class="kicker">บทที่ 01 · พยาธิกำเนิดและการเสียสมดุล</span>
+        <h2 class="section-title">จากสมดุลธาตุสู่ภาวะเสียการชดเชย: หลัก กำเริบ–หย่อน–พิการ–แตก</h2>
+        <p class="prose">
+          ในเวชกรรมไทย ความเจ็บป่วยเกิดเมื่อธาตุทั้งสี่เสียสมดุล ปรากฏเป็น <strong>กำเริบ หย่อน พิการ และแตก</strong> ขณะที่วิทยาศาสตร์การแพทย์ปัจจุบันอธิบายผ่านระบบควบคุมสมดุลภายใน (<strong>Homeostasis</strong>) เมื่อปัจจัยกระตุ้นรุนแรงเกินความสามารถในการปรับตัว เซลล์อาจเกิดภาวะเครียด (Cellular Stress) ความผิดปกติของไมโทคอนเดรีย การสะสมอนุมูลอิสระ (ROS / Oxidative Stress) และการหลั่งสารสื่อกลางอักเสบ (เช่น TNF-α, IL-1β, IL-6, Interferons, Prostaglandins) จนร่างกายต้องใช้กลไกชดเชย และอาจเข้าสู่ภาวะเสียการชดเชย (Decompensation) เช่น ภาวะช็อก หายใจล้มเหลว หรือไตบาดเจ็บเฉียบพลัน
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left: Interactive State & Element Selector -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="field-label">ขั้นตอนที่ 1: เลือกระดับความผิดปกติตามคัมภีร์</span>
+            <div class="control-strip" style="margin-top: var(--space-xs);" role="group" aria-label="เลือกระดับความผิดปกติของธาตุ">
+              <button type="button" class="btn is-active" data-state="kamroeb" aria-pressed="true" onclick="selectState('kamroeb')">1. ธาตุกำเริบ</button>
+              <button type="button" class="btn" data-state="yon" aria-pressed="false" onclick="selectState('yon')">2. ธาตุหย่อน</button>
+              <button type="button" class="btn btn--secondary" data-state="phikan" aria-pressed="false" onclick="selectState('phikan')">3. ธาตุพิการ</button>
+              <button type="button" class="btn btn--cinnabar" data-state="taek" aria-pressed="false" onclick="selectState('taek')">4. ธาตุแตก</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">ขั้นตอนที่ 2: เลือกธาตุเพื่อดูตัวอย่างเชิงเปรียบเทียบ</span>
+            <div class="control-strip" style="margin-top: var(--space-xs);" role="group" aria-label="เลือกธาตุทั้งสี่">
+              <button type="button" class="btn is-active" data-elem="pathawi" aria-pressed="true" onclick="selectElementMatrix('pathawi')">ปถวีธาตุ</button>
+              <button type="button" class="btn" data-elem="apo" aria-pressed="false" onclick="selectElementMatrix('apo')">อาโปธาตุ</button>
+              <button type="button" class="btn" data-elem="wayo" aria-pressed="false" onclick="selectElementMatrix('wayo')">วาโยธาตุ</button>
+              <button type="button" class="btn" data-elem="techo" aria-pressed="false" onclick="selectElementMatrix('techo')">เตโชธาตุ</button>
+            </div>
+          </div>
+
+          <!-- Schematic Curve SVG -->
+          <div class="diagram-box">
+            <span class="kicker">แผนภาพเปรียบเทียบความรุนแรงเชิงหน้าที่ (ไม่จำเป็นต้องเรียง 4 ระยะตามลำดับ)</span>
+            <svg class="diagram-svg" viewBox="0 0 460 150" role="img" aria-label="แผนภาพเปรียบเทียบสภาวะธาตุทั้งสี่กับระดับการชดเชยทางสรีรวิทยา">
+              <line x1="20" y1="120" x2="440" y2="120" stroke="var(--outline)" stroke-width="1" />
+              <line x1="20" y1="70" x2="440" y2="70" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="20" y="63" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">ขอบเขต Homeostasis / การชดเชยปกติ</text>
+              <!-- Nodes -->
+              <rect x="25" y="78" width="90" height="34" rx="2" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="70" y="99" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="var(--font-body)">กำเริบ (มากเกิน)</text>
+
+              <rect x="130" y="78" width="90" height="34" rx="2" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5" />
+              <text x="175" y="99" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="var(--font-body)">หย่อน (ลดลง)</text>
+
+              <rect x="235" y="34" width="95" height="34" rx="2" fill="var(--surface-container-high)" stroke="var(--data-3)" stroke-width="1.5" />
+              <text x="282" y="55" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600" font-family="var(--font-body)">พิการ (ผิดรูป/หน้าที่)</text>
+
+              <rect x="345" y="16" width="90" height="38" rx="2" fill="var(--tertiary)" />
+              <text x="390" y="39" text-anchor="middle" fill="var(--on-error)" font-size="12" font-weight="700" font-family="var(--font-body)">แตก (วิกฤต)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right: Dynamic Readout -->
+        <div class="specimen-wrapper">
+          <div id="state-matrix-output" class="specimen-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <p class="prose" style="color: var(--on-surface-variant); font-size: 0.9375rem;">
+        ข้อสังเกตเชิงวิชาการ: <strong>กำเริบ หย่อน พิการ และแตก</strong> ไม่ใช่สี่ระยะที่ผู้ป่วยทุกคนต้องดำเนินผ่านตามลำดับ แต่ละคำอธิบายลักษณะความผิดปกติที่แตกต่างกัน และการดำเนินโรคขึ้นอยู่กับบริบทของโรคและคำอธิบายในคัมภีร์
+      </p>
+    </section>
+
+    <!-- CHAPTER 2: DEATH IN THE SCRIPTURE -->
+    <section id="ch-2" class="chapter reveal">
+      <div class="chapter-header">
+        <span class="kicker">บทที่ 02 · การสิ้นสุดของชีวิตตามคัมภีร์โรคนิทาน</span>
+        <h2 class="section-title">มรณะ 2 ประเภท: โบราณโรค (ความเสื่อมสะสม) กับ ปัจจุบันโรค (เหตุภายนอกฉับพลัน)</h2>
+        <p class="prose">
+          คัมภีร์โรคนิทานจำแนกมรณะตามลักษณะการดำเนินโรคและเหตุแห่งความตายเป็น 2 ประเภทใหญ่ เพื่อแยกแยะความเสื่อมถอยของร่างกายที่สะสมต่อเนื่องออกจากอันตรายฉับพลันจากภายนอก
+        </p>
+      </div>
+
+      <div class="control-strip" role="group" aria-label="สลับมุมมองมรณะ 2 ประเภท">
+        <button type="button" class="btn is-active" id="btn-boran" aria-pressed="true" onclick="switchDeathMode('boran')">1. มรณะด้วยโบราณโรค (Chronic / Natural Decline)</button>
+        <button type="button" class="btn btn--cinnabar" id="btn-patjuban" aria-pressed="false" onclick="switchDeathMode('patjuban')">2. มรณะด้วยปัจจุบันโรค (Trauma / External Causes)</button>
+      </div>
+
+      <!-- Mode A: Boran Rok -->
+      <div id="panel-boran" style="display: grid; gap: var(--space-lg);">
+        <div class="split-equal">
+          <div class="washi-card">
+            <span class="kicker">นิยามเชิงเวชกรรมไทย</span>
+            <h3>การสิ้นอายุโดยธรรมชาติและความเสื่อมเรื้อรัง</h3>
+            <p class="prose" style="margin-top: var(--space-sm);">
+              ความเจ็บป่วยที่ดำเนินมาเป็นเวลานาน หรือความเสื่อมของธาตุทั้งสี่ที่สะสมต่อเนื่อง (หย่อนหรือพิการหลายส่วนร่วมกัน) จนธาตุค่อย ๆ เสื่อมและสูญไปตามลำดับ เหลือองค์ประกอบสำคัญบางประการในระยะท้ายก่อนสิ้นสุดชีวิต
+            </p>
+          </div>
+          <div class="washi-card washi-card--moss">
+            <span class="kicker">การเทียบเคียงทางการแพทย์ปัจจุบัน</span>
+            <h3>Chronic Disease Progression &amp; Age-related Decline</h3>
+            <p class="prose" style="margin-top: var(--space-sm);">
+              เทียบได้กับการลดลงของสมรรถภาพอวัยวะจากโรคเรื้อรัง เช่น ภาวะหัวใจล้มเหลวเรื้อรัง โรคไตเรื้อรัง โรคตับเรื้อรัง โรคระบบหายใจเรื้อรัง มะเร็งระยะลุกลาม โรคระบบประสาทเสื่อม และความเปราะบาง (Frailty) ทั้งนี้ ความชราไม่ได้ทำให้ทุกอวัยวะหยุดทำงานตามลำดับเดียวกันในทุกคน
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>ธาตุ (จำนวนตามคัมภีร์)</th>
+                <th>สิ่งที่ยังเหลือในระยะท้าย</th>
+                <th>การตีความเชิงสรีรวิทยาปัจจุบันและข้อจำกัดทางคลินิก</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ปถวีธาตุ</strong> (<span class="mono-num">20</span>)</td>
+                <td>หทยัง (หัวใจ)</td>
+                <td><strong>Cardiac &amp; Circulatory Function:</strong> สะท้อนบทบาทของหัวใจในการส่งออกซิเจนและสารอาหาร แต่ไม่ได้หมายความว่าหัวใจเป็นอวัยวะสุดท้ายที่หยุดทำงานในทุกกรณี</td>
+              </tr>
+              <tr>
+                <td><strong>อาโปธาตุ</strong> (<span class="mono-num">12</span>)</td>
+                <td>น้ำลาย</td>
+                <td><strong>Salivary Secretion &amp; Fluid Balance:</strong> ในระยะท้ายอาจพบปากแห้ง กลืนลำบาก จากภาวะขาดน้ำ ยา หรือระบบประสาทอัตโนมัติ แต่ไม่สามารถใช้การมีน้ำลายยืนยันระยะตายได้</td>
+              </tr>
+              <tr>
+                <td><strong>วาโยธาตุ</strong> (<span class="mono-num">6</span>)</td>
+                <td>ลมหายใจเข้าออก</td>
+                <td><strong>Ventilation, Respiratory Control &amp; Gas Exchange:</strong> ระยะใกล้สิ้นชีวิตอาจหายใจไม่สม่ำเสมอ ตื้น หรือหยุดหายใจเป็นช่วง แต่ลมหายใจไม่ใช่หน้าที่สุดท้ายที่คงอยู่ในผู้เสียชีวิตทุกราย</td>
+              </tr>
+              <tr>
+                <td><strong>เตโชธาตุ</strong> (<span class="mono-num">4</span>)</td>
+                <td>ความอุ่นของร่างกาย</td>
+                <td><strong>Thermoregulation &amp; Peripheral Perfusion:</strong> มือเท้าเย็นเมื่อเลือดส่วนปลายลดลง หลังเสียชีวิตอุณหภูมิจะลดเข้าสู่สิ่งแวดล้อม (Algor Mortis) ความอุ่นเพียงอย่างเดียวใช้ยืนยันการมีชีวิตไม่ได้</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mode B: Patjuban Rok -->
+      <div id="panel-patjuban" style="display: none; gap: var(--space-lg);">
+        <div class="split-equal">
+          <div class="washi-card washi-card--cinnabar">
+            <span class="kicker">นิยามเชิงเวชกรรมไทย</span>
+            <h3>เหตุภายนอกฉับพลันกระทบสมดุลธาตุทั้งสี่</h3>
+            <p class="prose" style="margin-top: var(--space-sm);">
+              เหตุรุนแรงจากภายนอก เช่น ถูกตี ถูกทำร้าย บาดเจ็บรุนแรง ถูกอาวุธ หรือไฟไหม้ ก่อความเสียหายต่อปถวี (โครงสร้าง), อาโป (เสียโลหิต/ของเหลว), วาโย (การหายใจ/เคลื่อนไหว) และเตโช (ความร้อน) อย่างรวดเร็ว
+            </p>
+          </div>
+          <div class="washi-card">
+            <span class="kicker">การเทียบเคียงทางการแพทย์ปัจจุบัน</span>
+            <h3>Traumatic Death &amp; Acute Life-threatening Conditions</h3>
+            <p class="prose" style="margin-top: var(--space-sm);">
+              เทียบได้กับการเสียชีวิตจากการบาดเจ็บ (Major Trauma, Hemorrhagic Shock, TBI, Burn Injury) รวมถึงโรคเฉียบพลัน เช่น กล้ามเนื้อหัวใจตายเฉียบพลัน (AMI), โรคหลอดเลือดสมองรุนแรง, Sepsis/Septic Shock และ Anaphylaxis
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>เหตุภายนอกตามคัมภีร์</th>
+                <th>การเทียบทางคลินิก</th>
+                <th>ลำดับกลไกทางพยาธิสรีรวิทยาปัจจุบัน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ถูกตี</strong></td>
+                <td>Blunt Force Trauma</td>
+                <td>แรงกระแทกไม่มีคม → เนื้อเยื่อและอวัยวะภายในบาดเจ็บ → เลือดออกภายใน (Internal Hemorrhage)</td>
+              </tr>
+              <tr>
+                <td><strong>ถูกทำร้าย / บาดเจ็บรุนแรง</strong></td>
+                <td>Assault / Major Trauma</td>
+                <td>พลังงานกลรุนแรง → เสียสมดุลสรีรวิทยา (Physiological Derangement) → อวัยวะสำคัญทำงานผิดปกติ</td>
+              </tr>
+              <tr>
+                <td><strong>ถูกอาวุธ</strong></td>
+                <td>Penetrating Injury</td>
+                <td>วัตถุทะลุเข้าสู่ร่างกาย → ทำลายผิวหนัง กล้ามเนื้อ หลอดเลือดใหญ่ หัวใจ หรือปอด (ลมรั่ว/เลือดออกช่องอก)</td>
+              </tr>
+              <tr>
+                <td><strong>บาดเจ็บศีรษะ</strong></td>
+                <td>Traumatic Brain Injury (TBI)</td>
+                <td>เลือดออกในกะโหลกศีรษะหรือสมองบวม → ความดันในกะโหลกสูง → เลือดเลี้ยงสมองลดลงและกดศูนย์หายใจ</td>
+              </tr>
+              <tr>
+                <td><strong>ไฟไหม้</strong></td>
+                <td>Burn &amp; Inhalation Injury</td>
+                <td>โปรตีนเซลล์เสียสภาพ + ผนังหลอดเลือดซึมผ่านเพิ่ม → สูญเสียสารน้ำ/ช็อก + พิษคาร์บอนมอนอกไซด์จากควัน</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: TECHO SEASONAL & 6 WINDS -->
+    <section id="ch-3" class="chapter reveal">
+      <div class="chapter-header">
+        <span class="kicker">บทที่ 03 · เตโชธาตุพิการตามฤดู (เดือน 5–7)</span>
+        <h2 class="section-title">สันตัปปัคคีพิการและลมทั้งหก: จากอาการทางเดินอาหารสู่ภาวะฉุกเฉินทรวงอก</h2>
+        <p class="prose">
+          คัมภีร์กล่าวถึงความผิดปกติของ <strong>สันตัปปัคคี</strong> (องค์ประกอบเตโชธาตุที่เกี่ยวกับความอบอุ่นและการดำรงสภาพ) ในเดือน 5–7 โดยมีอาการเย็นภายในอก อิ่มเร็ว จุกเสียด ขัดอก อาหารย่อยเร็ว และหิวบ่อย ซึ่งในทางแพทย์ปัจจุบันอาจเทียบได้กับความผิดปกติของการคลายตัวกระเพาะอาหาร (Impaired Gastric Accommodation / Functional Dyspepsia) การเคลื่อนไหวทางเดินอาหาร (GI Dysmotility) ฮอร์โมนความหิวอิ่ม (Ghrelin, GLP-1, PYY, Insulin) และระบบประสาทอัตโนมัติ — <em>ข้อสังเกต: คำว่า “อาหารย่อยเร็ว” ตามคัมภีร์ไม่สามารถสรุปว่าเป็น Rapid Gastric Emptying ได้โดยลำพัง</em>
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left: Interactive Wind Pathway SVG & Selector -->
+        <div style="display: grid; gap: var(--space-md);">
+          <span class="field-label">เลือกลมทั้ง 6 ชนิดเพื่อดูตำแหน่งอาการและกลไกทางคลินิก</span>
+          <div class="control-strip" role="group" aria-label="เลือกลมทั้ง 6 ตามคัมภีร์">
+            <button type="button" class="btn is-active" data-wind="uttaranta" aria-pressed="true" onclick="selectWind('uttaranta')">1. อุตรันตะ</button>
+            <button type="button" class="btn" data-wind="pittaranta" aria-pressed="false" onclick="selectWind('pittaranta')">2. ปิตตะรันตะ</button>
+            <button type="button" class="btn" data-wind="atsawata" aria-pressed="false" onclick="selectWind('atsawata')">3. อัสวาตะ</button>
+            <button type="button" class="btn btn--cinnabar" data-wind="pramat" aria-pressed="false" onclick="selectWind('pramat')">4. ปรามาศ</button>
+            <button type="button" class="btn btn--cinnabar" data-wind="anuwata" aria-pressed="false" onclick="selectWind('anuwata')">5. อนุวาตะ</button>
+            <button type="button" class="btn btn--cinnabar" data-wind="mahasadom" aria-pressed="false" onclick="selectWind('mahasadom')">6. มหาสดมภ์</button>
+          </div>
+
+          <div class="diagram-box">
+            <span class="kicker">แผนผังตำแหน่งอาการตามแนวกายวิภาค (คลิกที่จุดเพื่อเลือก)</span>
+            <svg class="diagram-svg" viewBox="0 0 420 260" role="img" aria-label="แผนผังตำแหน่งลมทั้ง 6 ชนิดตั้งแต่สะดือถึงศีรษะ">
+              <!-- Axis line -->
+              <line x1="90" y1="24" x2="90" y2="236" stroke="var(--outline-variant)" stroke-width="2" />
+              <!-- Level 6: Brain / Consciousness -->
+              <g class="svg-node" onclick="selectWind('mahasadom')">
+                <circle cx="90" cy="34" r="10" fill="var(--tertiary)" />
+                <text x="115" y="38" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-body)">มหาสดมภ์ — แน่นิ่งไป (Syncope / Seizure / Coma)</text>
+              </g>
+              <!-- Level 3: Nose / Upper Airway -->
+              <g class="svg-node" onclick="selectWind('atsawata')">
+                <circle cx="90" cy="74" r="9" fill="var(--data-1)" />
+                <text x="115" y="78" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-body)">อัสวาตะ — ขัดจมูก (Nasal / Upper Airway)</text>
+              </g>
+              <!-- Level 5: Breath cessation -->
+              <g class="svg-node" onclick="selectWind('anuwata')">
+                <circle cx="90" cy="114" r="10" fill="var(--tertiary)" />
+                <text x="115" y="118" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-body)">อนุวาตะ — หายใจขาด (Apnea / Respiratory Failure)</text>
+              </g>
+              <!-- Level 4: Chest breath distress -->
+              <g class="svg-node" onclick="selectWind('pramat')">
+                <circle cx="90" cy="154" r="10" fill="var(--tertiary)" />
+                <text x="115" y="158" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-body)">ปรามาศ — หายใจขัดอก (Bronchospasm / Cardiopulmonary)</text>
+              </g>
+              <!-- Level 2: Chest to throat -->
+              <g class="svg-node" onclick="selectWind('pittaranta')">
+                <circle cx="90" cy="194" r="9" fill="var(--data-4)" />
+                <text x="115" y="198" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-body)">ปิตตะรันตะ — ขัดจากอกถึงคอ (Esophageal Spasm / Cardiac Ischemia)</text>
+              </g>
+              <!-- Level 1: Umbilicus to throat -->
+              <g class="svg-node" onclick="selectWind('uttaranta')">
+                <circle cx="90" cy="232" r="9" fill="var(--data-1)" />
+                <text x="115" y="236" fill="var(--on-surface)" font-size="13" font-weight="600" font-family="var(--font-body)">อุตรันตะ — จากสะดือถึงลำคอ (GERD / Esophageal Dysmotility)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right: Wind Details + Red Flag Differential -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="specimen-panel" id="wind-detail-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="boundary-note">
+            <h3 class="boundary-title">แนวทางคัดกรองภาวะฉุกเฉินก่อนวิเคราะห์สมุฏฐาน</h3>
+            <p class="prose">
+              ผู้ป่วยที่มีอาการ<strong>แน่นหน้าอกเฉียบพลัน หายใจลำบากรุนแรง หยุดหายใจ หรือหมดสติ</strong> ต้องได้รับความช่วยเหลือและส่งต่อฉุกเฉินทันที โดยไม่รอให้ครบขั้นตอนการวิเคราะห์ตามคัมภีร์
+            </p>
+            <p class="prose" style="margin-top: var(--space-sm); font-size: 0.9375rem;">
+              <strong>ภาวะต้องวินิจฉัยแยกโรค:</strong> Acute Coronary Syndrome (ACS), Cardiac Arrhythmia, Asthma Exacerbation, Pulmonary Embolism, Anaphylaxis, Neurological Emergency · <strong>การตรวจเบื้องต้น:</strong> สัญญาณชีพ, ระดับออกซิเจน (SpO₂), คลื่นไฟฟ้าหัวใจ (ECG), ระดับน้ำตาลในเลือด
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: WAYO SEASONAL MULTISYSTEM -->
+    <section id="ch-4" class="chapter reveal">
+      <div class="chapter-header">
+        <span class="kicker">บทที่ 04 · วาโยธาตุพิการตามฤดู (เดือน 8–10)</span>
+        <h2 class="section-title">กลุ่มอาการหลายระบบ (Multisystem Symptom Complex) และอาการเลือดออกผิดปกติ</h2>
+        <p class="prose">
+          วาโยธาตุพิการในช่วงเดือน 8–10 ปรากฏอาการครอบคลุมหลายระบบในร่างกายพร้อมกัน ทั้งระบบทางเดินอาหาร ตับและทางเดินน้ำดี ระบบเลือด ระบบหัวใจ–ปอด และระบบประสาทการทรงตัว จึงไม่ควรสรุปว่าเป็นโรคเดียวจากชื่อวาโยธาตุ หรืออธิบายอาการเลือดออกด้วยวาโยธาตุพิการเพียงอย่างเดียว
+        </p>
+      </div>
+
+      <div class="control-strip" role="group" aria-label="กรองอาการวาโยธาตุพิการตามระบบ">
+        <button type="button" class="btn is-active" data-wayo-cat="all" aria-pressed="true" onclick="filterWayo('all')">ทั้งหมด (16 อาการ)</button>
+        <button type="button" class="btn" data-wayo-cat="general" aria-pressed="false" onclick="filterWayo('general')">อาการทั่วไป (4)</button>
+        <button type="button" class="btn" data-wayo-cat="gi" aria-pressed="false" onclick="filterWayo('gi')">ทางเดินอาหาร (4)</button>
+        <button type="button" class="btn" data-wayo-cat="neuro" aria-pressed="false" onclick="filterWayo('neuro')">ประสาทและการรับรู้ (3)</button>
+        <button type="button" class="btn" data-wayo-cat="chest" aria-pressed="false" onclick="filterWayo('chest')">ทรวงอกและหายใจ (2)</button>
+        <button type="button" class="btn btn--cinnabar" data-wayo-cat="bleed" aria-pressed="false" onclick="filterWayo('bleed')">เลือดออกผิดปกติ (3)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table" id="wayo-table">
+          <thead>
+            <tr>
+              <th>อาการตามคัมภีร์</th>
+              <th>กลุ่มระบบ</th>
+              <th>กลไกหรือภาวะทางการแพทย์ปัจจุบันที่ควรพิจารณา</th>
+            </tr>
+          </thead>
+          <tbody id="wayo-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <details class="kiln-details">
+        <summary>การตรวจเพิ่มเติมตามข้อบ่งชี้และสัญญาณส่งต่อฉุกเฉินในกลุ่มวาโยธาตุพิการ</summary>
+        <div class="split-equal">
+          <div>
+            <h4 style="margin-bottom: var(--space-xs);">การตรวจทางห้องปฏิบัติการและหัตถการ (เลือกตามอาการ)</h4>
+            <p class="prose" style="font-size: 0.9375rem;">
+              Complete Blood Count (CBC), Liver Function Tests (LFT), Bilirubin, Coagulation Profile, Renal Function &amp; Electrolytes, Blood Glucose, Electrocardiogram (ECG), Pulse Oximetry, Abdominal Ultrasonography และ Audiological / Vestibular Assessment
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--tertiary); margin-bottom: var(--space-xs);">สัญญาณอันตรายที่ต้องส่งต่อฉุกเฉินทันที</h4>
+            <p class="prose" style="font-size: 0.9375rem;">
+              เลือดออกจากปาก จมูก หรือหูในปริมาณมากหรือหยุดยาก (โดยเฉพาะ<strong>เลือดออกจากหูหลังบาดเจ็บศีรษะ</strong>), อาเจียนเป็นเลือด, ตัวเหลืองร่วมกับไข้และปวดท้องรุนแรง, หายใจลำบากรุนแรง, เจ็บหน้าอก, หมดสติ หรือมีอาการของโรคหลอดเลือดสมอง
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- CHAPTER 5: APO 12 & PATHAWI 20 ENCYCLOPEDIA -->
+    <section id="ch-5" class="chapter reveal">
+      <div class="chapter-header">
+        <span class="kicker">บทที่ 05 · สารานุกรมธาตุองค์ประกอบ</span>
+        <h2 class="section-title">สำรวจอาโปธาตุ 12 ประการ และ ปถวีธาตุ 20 ประการ</h2>
+        <p class="prose">
+          เลือกคลิกที่ธาตุองค์ประกอบแต่ละชนิดเพื่อเปรียบเทียบลักษณะอาการพิการตามคัมภีร์กับระบบอวัยวะ กลไกทางพยาธิวิทยา และข้อควรระวังในการแปลความหมายทางคลินิก
+        </p>
+      </div>
+
+      <!-- PART A: APO 12 -->
+      <div style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3>อาโปธาตุ 12 ประการ — สภาวะชุ่มชื้น ความเหลว และการหล่อเลี้ยง</h3>
+          <span class="tag">คลิกเลือก 1 ใน 12 ประการ</span>
+        </div>
+
+        <div class="split-layout">
+          <div class="element-grid" id="apo-grid" role="group" aria-label="รายการอาโปธาตุ 12 ประการ">
+            <!-- Populated by JS -->
+          </div>
+          <div class="specimen-panel" id="apo-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: PATHAWI 20 + 8 PATHOLOGY MECHANISMS -->
+      <div style="display: grid; gap: var(--space-md); padding-top: var(--space-xl); border-top: var(--rule-linen);">
+        <h3>ปถวีธาตุ 20 ประการ — โครงสร้าง เนื้อเยื่อ และกลไกพยาธิวิทยา 8 ประการ</h3>
+
+        <div class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="pathawi-search">ค้นหาชื่อปถวีธาตุ หรือคำศัพท์ทางการแพทย์ (เช่น หัวใจ, เคราติน, Fibrosis)</label>
+            <input type="text" id="pathawi-search" class="text-input" placeholder="พิมพ์คำค้นหา..." oninput="filterPathawi()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pathawi-group">กรองตามกลุ่มโครงสร้าง</label>
+            <select id="pathawi-group" class="select-input" onchange="filterPathawi()">
+              <option value="all">ทุกกลุ่ม (ตามเอกสารคัดย่อ 19 รายการ)</option>
+              <option value="surface">โครงสร้างภายนอก (ผม ขน เล็บ ฟัน หนัง)</option>
+              <option value="support">เนื้อเยื่อค้ำจุน (เนื้อ เอ็น กระดูก เยื่อในกระดูก พังผืด)</option>
+              <option value="organ">อวัยวะภายในและระบบประสาท (ม้าม–มันสมอง)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="element-grid" id="pathawi-grid" role="group" aria-label="รายการปถวีธาตุ">
+              <!-- Populated by JS -->
+            </div>
+            <p class="prose" style="margin-top: var(--space-sm); font-size: var(--label-size); color: var(--on-surface-variant);">
+              หมายเหตุจากแหล่งข้อมูล: เอกสารคัดย่อแสดงรายละเอียดลำดับที่ 1–17 และ 19–20 (ส่วนลำดับที่ 18 ถูกละไว้ในต้นฉบับคัดย่อ)
+            </p>
+          </div>
+          <div class="specimen-panel" id="pathawi-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 8 Modern Pathology Mechanisms -->
+        <div style="margin-top: var(--space-md);">
+          <span class="field-label">กลไกพยาธิวิทยาปัจจุบัน 8 ประการที่ใช้เทียบเคียงกับปถวีธาตุพิการ</span>
+          <div class="control-strip" style="margin-top: var(--space-xs);" id="patho-mech-buttons" role="group" aria-label="กลไกพยาธิวิทยา 8 ประการ">
+            <!-- Populated by JS -->
+          </div>
+          <div class="washi-card washi-card--moss" id="patho-mech-detail" style="margin-top: var(--space-sm);" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: CLINICAL REASONING CHECK -->
+    <section id="ch-6" class="chapter reveal">
+      <div class="chapter-header">
+        <span class="kicker">บทที่ 06 · ทบทวนความเข้าใจเชิงคลินิก</span>
+        <h2 class="section-title">แบบฝึกหัดแยกแยะกรอบแนวคิด: เวชกรรมไทยกับการคัดกรองทางคลินิก</h2>
+        <p class="prose">
+          ทดสอบการเชื่อมโยงองค์ความรู้อย่างเหมาะสมจาก 3 สถานการณ์จำลองที่สกัดจากหลักการในเอกสาร
+        </p>
+      </div>
+
+      <div style="display: grid; gap: var(--space-md);" id="quiz-container">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER / COLOPHON -->
+    <footer class="colophon">
+      <div><strong>แหล่งข้อมูลอ้างอิง:</strong> เอกสารวิชาการ 04 คัมภีร์โรคนิทาน (หน้า 210–266) — การวินิจฉัยโรคตามเวชกรรมไทย พยาธิกำเนิดเปรียบเทียบ มรณะ โบราณโรค–ปัจจุบันโรค หลักกำเริบ–หย่อน–พิการ–แตก และธาตุพิการตามฤดูกาล</div>
+      <div>หมายเหตุ: เนื้อหานี้จัดทำเพื่อการศึกษาเปรียบเทียบเชิงแนวคิดและหน้าที่ ไม่ใช่เกณฑ์วินิจฉัยโรคหรือคำแนะนำทางการแพทย์แทนการตรวจรักษาจากบุคลากรทางการแพทย์</div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA (All strings use backtick template literals; no trailing commas)
+    // =========================================================================
+
+    const STATE_DATA = {
+      kamroeb: {
+        name: `ธาตุกำเริบ`,
+        thaiMeaning: `สภาวะที่ธาตุมีกำลังเด่นหรือทำงานมากเกินปกติตามกรอบเวชกรรมไทย เช่น ความร้อนมากเกิน การเคลื่อนไหวแปรปรวน หรือการเปลี่ยนแปลงของของเหลวและเนื้อเยื่อ`,
+        modernConcept: `Excessive Activity / Dysregulation`,
+        modernDetail: `การกระตุ้นหรือการทำงานของระบบสรีรวิทยามากเกินไป หรือเสียการควบคุมสมดุล เช่น ภาวะต่อมไทรอยด์ทำงานเกิน (Hyperthyroidism), การกระตุ้นระบบประสาทซิมพาเทติกมากเกิน หรือการอักเสบเฉียบพลัน`,
+        examples: {
+          pathawi: `การเปลี่ยนแปลงของมวลหรือการตอบสนองของเนื้อเยื่อมากกว่าปกติ (เช่น การอักเสบ บวม แข็งตึงเฉพาะที่)`,
+          apo: `การเปลี่ยนแปลงของปริมาณสารน้ำและสารคัดหลั่งเพิ่มขึ้นผิดปกติ (เช่น เหงื่อ น้ำมูก หรือสารคัดหลั่งหลั่งมากเกิน)`,
+          wayo: `การเคลื่อนไหวหรือการขับเคลื่อนหน้าที่ต่าง ๆ มากเกินปกติ (เช่น ลำไส้บีบตัวไว ใจสั่น หายใจเร็ว)`,
+          techo: `ความร้อนและการเผาผลาญพลังงานเพิ่มขึ้นเกินสมดุล (เช่น ไข้สูงจากสารสื่อกลางการอักเสบ หรือ Hyperthyroidism)`
+        }
+      },
+      yon: {
+        name: `ธาตุหย่อน`,
+        thaiMeaning: `สภาวะที่ธาตุมีกำลังลดลงหรือไม่สามารถดำรงหน้าที่ได้อย่างเพียงพอ ปรากฏเป็นอาการอ่อนกำลัง การทำงานลดลง หรือความร้อนความชุ่มชื้นถดถอย`,
+        modernConcept: `Reduced Function / Hypofunction`,
+        modernDetail: `ความสามารถในการทำหน้าที่ของระบบอวัยวะหรือต่อมไร้ท่อลดลง เช่น ภาวะต่อมไทรอยด์ทำงานน้อย (Hypothyroidism), สมรรถภาพกล้ามเนื้อลดลง (Sarcopenia) หรือการหลั่งสารคัดหลั่งลดลง`,
+        examples: {
+          pathawi: `มวลและความแข็งแรงของเนื้อเยื่อลดลง (เช่น กล้ามเนื้อฝ่อลีบ ความหนาแน่นกระดูกลดลง)`,
+          apo: `ปริมาณสารน้ำและความชุ่มชื้นลดลง (เช่น ภาวะขาดน้ำ ปากแห้ง คอแห้ง การหลั่งน้ำลายลดลง)`,
+          wayo: `การเคลื่อนไหวหรือการขับเคลื่อนหน้าที่ลดลง (เช่น ท้องผูก ลำไส้เคลื่อนไหวช้า กล้ามเนื้ออ่อนแรง)`,
+          techo: `การสร้างความร้อนและกระบวนการเผาผลาญพลังงานลดลง (เช่น อ่อนเพลีย หนาวง่าย อุณหภูมิส่วนปลายลดลง)`
+        }
+      },
+      phikan: {
+        name: `ธาตุพิการ`,
+        thaiMeaning: `สภาวะที่ธาตุเกิดความผิดปกติของคุณลักษณะหรือหน้าที่ ไม่ใช่เพียงการเพิ่มหรือลดปริมาณ แต่เป็นการเปลี่ยนแปลงไปจากสภาวะปกติเฉพาะทาง`,
+        modernConcept: `Dysfunction (การทำหน้าที่ผิดปกติ)`,
+        modernDetail: `ความผิดปกติของคุณภาพ รูปแบบ หรือการประสานงานของอวัยวะ เช่น หัวใจเต้นผิดจังหวะ (Cardiac Arrhythmia), การเคลื่อนไหวลำไส้ผิดปกติ (GI Dysmotility) หรือระบบประสาทอัตโนมัติทำงานผิดปกติ`,
+        examples: {
+          pathawi: `การบาดเจ็บ เสื่อม ฝ่อลีบ หรือเกิดพังผืดของโครงสร้างเนื้อเยื่อและอวัยวะ (เช่น ตับแข็ง พังผืดปอด ข้อเสื่อม)`,
+          apo: `ความผิดปกติของคุณภาพและการกระจายตัวของสารน้ำและเกลือแร่ (เช่น บวมน้ำ ปัสสาวะเป็นเลือด ข้ออักเสบ)`,
+          wayo: `ความผิดปกติของการประสานงานการหายใจ การเคลื่อนไหว หรือระบบประสาท (เช่น ลมทั้ง 6 ชนิด, อาการหลายระบบ)`,
+          techo: `ความผิดปกติของการควบคุมอุณหภูมิและการเผาผลาญ (เช่น สันตัปปัคคีพิการ เย็นในอก จุกเสียด)`
+        }
+      },
+      taek: {
+        name: `ธาตุแตก`,
+        thaiMeaning: `สภาวะความผิดปกติรุนแรงของธาตุตามกรอบคัมภีร์ ใช้ประกอบการพิจารณาความเสื่อมถอยรุนแรงและการพยากรณ์โรคที่ไม่ดี`,
+        modernConcept: `Decompensation / Severe Functional Failure`,
+        modernDetail: `ภาวะที่ร่างกายสูญเสียความสามารถในการชดเชยอย่างรุนแรง เช่น ภาวะช็อก (Shock), หายใจล้มเหลว หรืออวัยวะหลายระบบทำงานผิดปกติ (MODS) — ข้อควรระวัง: “ธาตุแตก” ไม่เท่ากับการแตกฉีกขาดทางกายวิภาค (Rupture) หรือ Organ Failure โดยอัตโนมัติ`,
+        examples: {
+          pathawi: `ความเสียหายของโครงสร้างและอวัยวะอย่างรุนแรงจากอุบัติเหตุหรือโรคระยะสุดท้าย (เช่น ตับ/ไตวายรุนแรง, บาดเจ็บอวัยวะสำคัญ)`,
+          apo: `ความผิดปกติของสมดุลสารน้ำ เกลือแร่ หรือการเสียเลือดรุนแรง (เช่น Hemorrhagic Shock, ภาวะเพ้อร้อนจากติดเชื้อในกระแสเลือด)`,
+          wayo: `ความล้มเหลวในการหายใจ การไหลเวียน หรือการรับรู้อย่างรุนแรง (เช่น อนุวาตะหายใจขาด, มหาสดมภ์แน่นิ่งหมดสติ)`,
+          techo: `ความผิดปกติรุนแรงของการควบคุมอุณหภูมิหรือเมแทบอลิซึมระดับเซลล์ จนกระทบการดำรงชีวิต`
+        }
+      }
+    };
+
+    const ELEMENT_LABELS = {
+      pathawi: `ปถวีธาตุ (โครงสร้างและความมั่นคง)`,
+      apo: `อาโปธาตุ (ความชุ่มชื้นและของเหลว)`,
+      wayo: `วาโยธาตุ (การเคลื่อนไหวและประสานงาน)`,
+      techo: `เตโชธาตุ (ความร้อนและพลังงาน)`
+    };
+
+    const WIND_DATA = {
+      uttaranta: {
+        name: `1. ลมอุตรันตะ`,
+        symptom: `มีอาการตั้งแต่สะดือถึงลำคอ`,
+        urgent: false,
+        urgencyLabel: `ประเมินระบบทางเดินอาหาร`,
+        mechanisms: `Gastroesophageal Reflux Disease (กรดไหลย้อน), Esophageal Dysmotility (การเคลื่อนไหวของหลอดอาหารผิดปกติ)`,
+        note: `พิจารณาเชื่อมโยงกับอาการอิ่มเร็ว จุกเสียด หรือแน่นลิ้นปี่หลังอาหาร แต่ต้องซักประวัติคัดกรองอาการเตือนของโรคหัวใจและทางเดินอาหารเสมอ`
+      },
+      pittaranta: {
+        name: `2. ลมปิตตะรันตะ`,
+        symptom: `มีอาการขัดจากอกถึงคอ`,
+        urgent: true,
+        urgencyLabel: `ต้องแยกภาวะหัวใจขาดเลือดก่อน`,
+        mechanisms: `Esophageal Spasm (หลอดอาหารหดเกร็ง) หรือ Cardiac Ischemia (กล้ามเนื้อหัวใจขาดเลือด)`,
+        note: `อาการขัดหรือจุกจากอกร้าวขึ้นคอมีลักษณะซ้อนทับกับอาการเจ็บเค้นอก (Angina) ใน Acute Coronary Syndrome จึงควรตรวจสัญญาณชีพและ ECG หากมีความเสี่ยง`
+      },
+      atsawata: {
+        name: `3. ลมอัสวาตะ`,
+        symptom: `มีอาการขัดจมูก`,
+        urgent: false,
+        urgencyLabel: `ประเมินทางเดินหายใจส่วนบน`,
+        mechanisms: `Nasal Obstruction (การอุดกั้นทางจมูก), Upper Airway Dysfunction (การทำงานผิดปกติของทางเดินหายใจส่วนบน)`,
+        note: `ประเมินเยื่อบุจมูกบวม การอักเสบ หรือภาวะภูมิแพ้ หากมีเสียงหายใจดังผิดปกติหรือหน้าบวมปากบวมร่วมด้วย ให้ระวัง Anaphylaxis`
+      },
+      pramat: {
+        name: `4. ลมปรามาศ`,
+        symptom: `มีอาการหายใจขัดอก`,
+        urgent: true,
+        urgencyLabel: `สัญญาณเตือนเร่งด่วน (Cardiopulmonary)`,
+        mechanisms: `Bronchospasm (หลอดลมหดเกร็ง), Respiratory Distress (หายใจลำบาก), Cardiopulmonary Disease (โรคหัวใจและปอด)`,
+        note: `ต้องรีบประเมิน SpO₂ และแยกโรคหืดกำเริบ (Asthma Exacerbation), ภาวะลิ่มเลือดอุดตันหลอดเลือดปอด (PE) หรือภาวะหัวใจล้มเหลว`
+      },
+      anuwata: {
+        name: `5. ลมอนุวาตะ`,
+        symptom: `มีอาการหายใจขาด`,
+        urgent: true,
+        urgencyLabel: `ภาวะฉุกเฉินวิกฤตทางเดินหายใจ`,
+        mechanisms: `Apnea (ภาวะหยุดหายใจ), Severe Respiratory Failure (ภาวะหายใจล้มเหลวรุนแรง)`,
+        note: `ต้องเปิดทางเดินหายใจ ประเมินการหายใจและชีพจร ช่วยเหลือและส่งต่อฉุกเฉินทันทีโดยไม่รอขั้นตอนอื่น`
+      },
+      mahasadom: {
+        name: `6. ลมมหาสดมภ์`,
+        symptom: `มีอาการแน่นิ่งไป (หมดสติ)`,
+        urgent: true,
+        urgencyLabel: `ภาวะฉุกเฉินวิกฤต (ระบบประสาท/ไหลเวียนเลือด)`,
+        mechanisms: `Syncope (ภาวะหมดสติชั่วคราว), Seizure (อาการชัก), Coma (ภาวะหมดสติลึก)`,
+        note: `ตรวจวัดระดับน้ำตาลในเลือด สัญญาณชีพ และคัดกรองโรคหลอดเลือดสมองหรือภาวะหัวใจเต้นผิดจังหวะอย่างเร่งด่วน`
+      }
+    };
+
+    const WAYO_SYMPTOMS = [
+      { sym: `ผอม`, cat: `general`, catLabel: `อาการทั่วไป`, mech: `Weight Loss (น้ำหนักลด), Malnutrition (ภาวะทุพโภชนาการ), Chronic Disease (โรคเรื้อรัง)` },
+      { sym: `ตัวเหลือง`, cat: `general`, catLabel: `อาการทั่วไป`, mech: `Hyperbilirubinemia (ภาวะบิลิรูบินในเลือดสูง), Hepatobiliary Disease (โรคตับและทางเดินน้ำดี), Hemolysis (เม็ดเลือดแดงแตก)` },
+      { sym: `ปวดเมื่อยทั่วตัว`, cat: `general`, catLabel: `อาการทั่วไป`, mech: `Myalgia (ปวดกล้ามเนื้อ), Systemic Inflammation (การอักเสบทั่วร่างกาย), Metabolic Disorders` },
+      { sym: `เบื่ออาหาร`, cat: `general`, catLabel: `อาการทั่วไป`, mech: `Anorexia / Loss of Appetite, Chronic Disease, Hepatobiliary Disease` },
+      { sym: `จุกแน่น`, cat: `gi`, catLabel: `ทางเดินอาหาร`, mech: `Functional Dyspepsia, GERD (โรคกรดไหลย้อน), Gastric Dysmotility (การเคลื่อนไหวกระเพาะผิดปกติ)` },
+      { sym: `ท้องร้อง`, cat: `gi`, catLabel: `ทางเดินอาหาร`, mech: `Borborygmi (เสียงลำไส้เคลื่อนไหว), Increased Intestinal Activity (อาจพบได้ตามสรีรวิทยาปกติ)` },
+      { sym: `เรอ`, cat: `gi`, catLabel: `ทางเดินอาหาร`, mech: `Belching, Aerophagia (การกลืนอากาศ), Supragastric Belching` },
+      { sym: `ปากเหม็นหรือรสปากผิดปกติ`, cat: `gi`, catLabel: `ทางเดินอาหาร`, mech: `Halitosis, Dysgeusia (การรับรสผิดปกติ), Oral Disease, GERD` },
+      { sym: `หาว`, cat: `neuro`, catLabel: `ประสาทและการรับรู้`, mech: `Yawning, Sleepiness (ความง่วง), Fatigue (ความอ่อนเพลีย)` },
+      { sym: `วิงเวียน`, cat: `neuro`, catLabel: `ประสาทและการรับรู้`, mech: `Dizziness, Vestibular Dysfunction (ระบบทรงตัวผิดปกติ), Anemia (ภาวะโลหิตจาง)` },
+      { sym: `หูหนัก`, cat: `neuro`, catLabel: `ประสาทและการรับรู้`, mech: `Hearing Impairment (การได้ยินลดลง), Ear Disease, Vestibulocochlear Disorders` },
+      { sym: `ร้อนในอก`, cat: `chest`, catLabel: `ทรวงอกและหายใจ`, mech: `Heartburn (แสบร้อนกลางอก), Esophageal Irritation (ระคายเคืองหลอดอาหาร) — หากแน่นเจ็บอกต้องแยกโรคหัวใจ` },
+      { sym: `หายใจสั้น`, cat: `chest`, catLabel: `ทรวงอกและหายใจ`, mech: `Dyspnea (หายใจลำบาก), Anemia (ภาวะโลหิตจาง), Cardiopulmonary Disease (โรคหัวใจและปอด เช่น Asthma, COPD, Heart Failure)` },
+      { sym: `เลือดออกจากปาก`, cat: `bleed`, catLabel: `เลือดออกผิดปกติ`, mech: `Oral Bleeding, Hemoptysis (ไอเป็นเลือด), Hematemesis (อาเจียนเป็นเลือด) — ต้องประเมินหาสาเหตุเฉพาะ` },
+      { sym: `เลือดออกจากจมูก`, cat: `bleed`, catLabel: `เลือดออกผิดปกติ`, mech: `Epistaxis (เลือดกำเดาไหล), Local Nasal Disease, Coagulation Disorders (ความผิดปกติของการแข็งตัวของเลือด)` },
+      { sym: `เลือดออกจากหู`, cat: `bleed`, catLabel: `เลือดออกผิดปกติ`, mech: `Otorrhagia, Ear Trauma, Temporal Bone Injury (การบาดเจ็บกระดูกขมับหลังอุบัติเหตุศีรษะ — ส่งต่อฉุกเฉิน)` }
+    ];
+
+    const APO_DATA = [
+      {
+        id: `di`, name: `ดี`, symptom: `โกรธง่าย สะดุ้ง`,
+        systems: `Central Nervous System, Autonomic Regulation (HPA Axis), Hepatobiliary System`,
+        detail: `การตอบสนองต่อความเครียดเชื่อมโยงกับสมองส่วนควบคุมอารมณ์ ระบบประสาทซิมพาเทติก และแกน HPA (Hypothalamic–Pituitary–Adrenal Axis) ทั้งนี้อาการโกรธง่ายหรือสะดุ้งไม่ใช่อาการจำเพาะของโรคตับและทางเดินน้ำดีตามชีวการแพทย์`,
+        urgent: false
+      },
+      {
+        id: `semha`, name: `เสมหะ`, symptom: `กินไม่รู้รส`,
+        systems: `Taste Dysfunction, Upper Respiratory Disorders, Gastrointestinal Disorders`,
+        detail: `การรับรสอาศัยตุ่มรับรส เส้นประสาทรับรส การรับกลิ่น และเยื่อบุช่องปาก การอักเสบของทางเดินหายใจส่วนบนอาจทำให้เกิด Hypogeusia, Ageusia หรือ Olfactory Dysfunction`,
+        urgent: false
+      },
+      {
+        id: `nong`, name: `หนอง`, symptom: `หืด ไอ`,
+        systems: `Respiratory Infection, Airway Inflammation`,
+        detail: `หนองคือการสะสมของนิวโทรฟิล เศษเซลล์ และสารคัดหลั่งจากการอักเสบ อาการไอและหายใจหวีดอาจพบในหลอดลมอักเสบหรือโรคหืด แต่โรคหืดไม่ได้มีหนองเป็นกลไกหลัก จึงไม่อาจยืนยันว่ามีหนองในทางเดินหายใจจากอาการไอเพียงอย่างเดียว`,
+        urgent: false
+      },
+      {
+        id: `lohit`, name: `โลหิต`, symptom: `เพ้อ ร้อน`,
+        systems: `Systemic Infection, Circulatory Dysfunction, Central Nervous System Dysfunction`,
+        detail: `อาการเพ้อ (Delirium) และร้อนอาจสัมพันธ์กับไข้ การติดเชื้อทั่วร่างกาย ภาวะขาดออกซิเจน เกลือแร่ผิดปกติ หรือผลของยา หากมีไข้ร่วมกับเพ้อหรือซึมลง ต้องประเมินภาวะติดเชื้อรุนแรงและภาวะฉุกเฉินทันที`,
+        urgent: true
+      },
+      {
+        id: `nguea`, name: `เหงื่อ`, symptom: `ซึม`,
+        systems: `Dehydration, Electrolyte Imbalance, Autonomic Dysfunction`,
+        detail: `การเสียเหงื่อมากเกินไปทำให้สูญเสียน้ำและเกลือแร่ เกิดภาวะขาดน้ำหรือความดันต่ำจนกระทบความรู้สึกตัว อย่างไรก็ตาม อาการซึมอาจมาจากระบบประสาท น้ำตาลในเลือดผิดปกติ หรือการติดเชื้อได้เช่นกัน`,
+        urgent: false
+      },
+      {
+        id: `mankhon`, name: `มันข้น`, symptom: `ชา สาก`,
+        systems: `Skin Disorders, Peripheral Neuropathy`,
+        detail: `ผิวสากอาจเกิดจากการสูญเสียความชุ่มชื้นหรือการสร้างเคราตินผิดปกติ ขณะที่อาการชาเกิดจากเส้นประสาทส่วนปลาย การกดทับเส้นประสาท หรือเบาหวาน อาการทั้งสองอาจมาจากคนละระบบและคนละกลไก`,
+        urgent: false
+      },
+      {
+        id: `namta`, name: `น้ำตา`, symptom: `ปวดศีรษะ เจ็บตา`,
+        systems: `Ocular Disorders, Lacrimal Dysfunction`,
+        detail: `ฟิล์มน้ำตาผิดปกติทำให้ตาแห้งระคายเคือง หากปวดตารุนแรงร่วมกับปวดศีรษะ ตาแดง และตามัว ต้องรีบตรวจคัดกรองภาวะต้อหินมุมปิดเฉียบพลัน (Acute Angle-Closure Glaucoma) อย่างเร่งด่วน`,
+        urgent: true
+      },
+      {
+        id: `manleo`, name: `มันเหลว`, symptom: `บวมมือเท้า ผอม`,
+        systems: `Edema, Fluid Balance Disorders, Nutritional Disorders`,
+        detail: `บวมมือเท้าเกิดจากแรงดันหลอดเลือดฝอยเพิ่ม แรงดันออนโคติกในพลาสมาลดลง หรือระบบน้ำเหลืองผิดปกติ (หัวใจล้มเหลว โรคไต โรคตับ โปรตีนต่ำ) หากบวมร่วมกับผอมให้ประเมินภาวะทุพโภชนาการและการดูดซึม`,
+        urgent: false
+      },
+      {
+        id: `namlai`, name: `น้ำลาย`, symptom: `ไข้ คอแห้ง ฟัน`,
+        systems: `Xerostomia, Dehydration, Salivary Gland Dysfunction`,
+        detail: `น้ำลายช่วยหล่อลื่นและปกป้องฟัน การหลั่งลดลงทำให้ปากคอแห้ง กลืนลำบาก และเสี่ยงฟันผุ (จากขาดน้ำ ยา โรคต่อมน้ำลาย หรือภูมิคุ้มกัน) ไข้ร่วมกับคอแห้งควรประเมินการติดเชื้อและภาวะขาดน้ำ`,
+        urgent: false
+      },
+      {
+        id: `nammuk`, name: `น้ำมูก`, symptom: `แห้ง ปวดศีรษะ`,
+        systems: `Rhinosinusitis, Sinonasal Disorders`,
+        detail: `เยื่อบุจมูกและไซนัสอักเสบทำให้บวม คัดแน่นใบหน้าและปวดศีรษะได้ อย่างไรก็ตาม อาการปวดศีรษะไม่ได้เกิดจากไซนัสอักเสบเสมอไป ต้องวินิจฉัยแยกโรคกับไมเกรนหรือปวดศีรษะชนิดอื่นด้วย`,
+        urgent: false
+      },
+      {
+        id: `khaikho`, name: `ไขข้อ`, symptom: `ปวดข้อกระดูก`,
+        systems: `Arthritis, Synovial Disorders, Musculoskeletal Disorders`,
+        detail: `น้ำไขข้อช่วยลดแรงเสียดทาน ปวดข้ออาจเกิดจากข้อเสื่อม (Osteoarthritis) ข้ออักเสบ (Inflammatory Arthritis) หรือข้ออักเสบติดเชื้อ (Septic Arthritis) — หากข้อบวมแดงร้อนร่วมกับไข้หรือปวดรุนแรง ต้องประเมินข้ออักเสบติดเชื้อทันที`,
+        urgent: true
+      },
+      {
+        id: `mut`, name: `มูตร`, symptom: `ปัสสาวะผิดปกติ เลือดปน`,
+        systems: `Hematuria, Urinary Tract Disorders, Renal Disorders`,
+        detail: `ปัสสาวะเป็นเลือด (Hematuria) ต้องตรวจหาสาเหตุตั้งแต่ไต ท่อไต กระเพาะปัสสาวะ และท่อปัสสาวะ (นิ่ว การติดเชื้อ โรคไต การอุดกั้น) หากมีลิ่มเลือดหรือปัสสาวะไม่ออกต้องประเมินเร่งด่วน`,
+        urgent: true
+      }
+    ];
+
+    const PATHAWI_DATA = [
+      { id: 1, name: `ผม (เกสา)`, group: `surface`, thai: `แสดงโครงสร้างภายนอก สี ความแข็งแรง และการหลุดร่วง`, modern: `โครงสร้างเคราติน (Keratin) จากรูขุมขน: ผมร่วง (Alopecia) เปราะบาง สัมพันธ์กับโภชนาการ ต่อมไร้ท่อ ภูมิคุ้มกัน หรือการอักเสบหนังศีรษะ` },
+      { id: 2, name: `ขน (โลมา)`, group: `surface`, thai: `โครงสร้างปกคลุมผิวหนัง พิการเมื่อลักษณะ ปริมาณ หรือการกระจายผิดปกติ`, modern: `วงจรการเจริญของรูขุมขนและฮอร์โมน: ภาวะขนดก (Hirsutism), ขนร่วง หรือโรคผิวหนังที่รูขุมขน` },
+      { id: 3, name: `เล็บ (นขา)`, group: `surface`, thai: `องค์ประกอบแข็ง พิการเมื่อสี รูปร่าง ความหนา หรือความแข็งแรงเปลี่ยน`, modern: `เคราตินจากโคนเล็บ: เชื้อราที่เล็บ (Onychomycosis), เล็บผิดรูป (Nail Dystrophy) จากการบาดเจ็บหรือโรคระบบ` },
+      { id: 4, name: `ฟัน (ทันตา)`, group: `surface`, thai: `โครงสร้างแข็งสำหรับบดเคี้ยวอาหาร`, modern: `เคลือบฟัน (Enamel), เนื้อฟัน (Dentin) และโพรงประสาทฟัน: ฟันผุ (Dental Caries), ฟันสึก (Tooth Wear), โรคปริทันต์` },
+      { id: 5, name: `หนัง (ตโจ)`, group: `surface`, thai: `ห่อหุ้มและปกป้องร่างกาย เปลี่ยนความหนา หยาบ แข็ง`, modern: `หนังกำพร้า (Epidermis) และหนังแท้ (Dermis): ผิวหนังอักเสบ (Dermatitis), แผลเรื้อรัง (Chronic Wound), ความผิดปกติของเคราติน` },
+      { id: 6, name: `เนื้อ (มังสัง)`, group: `support`, thai: `องค์ประกอบโครงสร้าง เกี่ยวกับมวลและความแข็งแรง`, modern: `กล้ามเนื้อและเนื้อเยื่ออ่อน: กล้ามเนื้ออักเสบ (Myositis), การบาดเจ็บ หรือภาวะมวลกล้ามเนื้อลดลง (Sarcopenia)` },
+      { id: 7, name: `เอ็น (นหารู)`, group: `support`, thai: `สัมพันธ์กับการยึดเหนี่ยวและการเคลื่อนไหว ตึง แข็ง เจ็บ`, modern: `เอ็นกล้ามเนื้อ (Tendon), เอ็นยึดข้อ (Ligament) และเนื้อเยื่อเกี่ยวพัน: การอักเสบ เสื่อม หรือฉีกขาด` },
+      { id: 8, name: `กระดูก (อัฏฐิ)`, group: `support`, thai: `โครงสร้างแข็งค้ำจุนร่างกาย`, modern: `การสร้างและสลายกระดูก (Bone Remodeling): โรคกระดูกพรุน (Osteoporosis), กระดูกหัก (Fracture), กระดูกอักเสบติดเชื้อ (Osteomyelitis)` },
+      { id: 9, name: `เยื่อในกระดูก (อัฏฐิมิญชัง)`, group: `support`, thai: `องค์ประกอบภายในโครงสร้างกระดูก`, modern: `ไขกระดูก (Bone Marrow): สร้างเม็ดเลือดและเกี่ยวข้องกับภูมิคุ้มกัน เช่น ภาวะไขกระดูกทำงานผิดปกติ (Bone Marrow Dysfunction)` },
+      { id: 10, name: `ม้าม (ปิหกัง)`, group: `organ`, thai: `อวัยวะภายในที่จัดในปถวีธาตุ`, modern: `ม้าม (Spleen): กรองเลือด กำจัดเม็ดเลือดแดงเสื่อมสภาพ และตอบสนองภูมิคุ้มกัน เช่น ม้ามโต (Splenomegaly) จากติดเชื้อหรือโรคเลือด` },
+      { id: 11, name: `หัวใจ (หทยัง)`, group: `organ`, thai: `องค์ประกอบสำคัญที่สัมพันธ์กับการดำรงชีวิต`, modern: `หัวใจ (Heart): กล้ามเนื้อสูบฉีดเลือด เช่น โรคกล้ามเนื้อหัวใจ (Cardiomyopathy), โรคลิ้นหัวใจ, โรคหลอดเลือดหัวใจ (CAD)` },
+      { id: 12, name: `ตับ (ยกนัง)`, group: `organ`, thai: `อวัยวะภายใน พิจารณาเนื้ออวัยวะและโครงสร้าง`, modern: `ตับ (Liver): เผาผลาญสารอาหาร สังเคราะห์โปรตีน สร้างน้ำดี กำจัดสาร เช่น ตับอักเสบ (Hepatitis), พังผืดตับ, ตับแข็ง (Cirrhosis)` },
+      { id: 13, name: `พังผืด (กิโลมกัง)`, group: `support`, thai: `โครงสร้างเนื้อเยื่อภายในร่างกาย`, modern: `เนื้อเยื่อเกี่ยวพัน (Connective Tissue) และพังผืด (Fascia): การอักเสบ บาดเจ็บ หรือการสร้างพังผืดมากผิดปกติ (Fibrosis)` },
+      { id: 14, name: `ไต (วักกัง)`, group: `organ`, thai: `พิจารณาความสมบูรณ์ของเนื้ออวัยวะภายใน`, modern: `ไต (Kidney): กรองเลือด รักษาสมดุลน้ำ เกลือแร่ กรด–ด่าง สร้างฮอร์โมน เช่น ไตบาดเจ็บเฉียบพลัน (AKI), โรคไตเรื้อรัง (CKD), ไตอักเสบ` },
+      { id: 15, name: `ปอด (ปัปผาสัง)`, group: `organ`, thai: `อวัยวะภายในที่สัมพันธ์กับการหายใจ`, modern: `ปอด (Lungs): แลกเปลี่ยนออกซิเจนและคาร์บอนไดออกไซด์ เช่น ปอดอักเสบ (Pneumonia), COPD, พังผืดในปอด (Pulmonary Fibrosis)` },
+      { id: 16, name: `ลำไส้ใหญ่ (อันตัง)`, group: `organ`, thai: `โครงสร้างทางเดินอาหารส่วนปลาย`, modern: `ลำไส้ใหญ่ (Large Intestine): ดูดซึมน้ำ เกลือแร่ เก็บและขับถ่าย เช่น ลำไส้อักเสบ (Colitis), ลำไส้อุดตัน (Bowel Obstruction)` },
+      { id: 17, name: `ลำไส้เล็ก (อันตคุณัง)`, group: `organ`, thai: `โครงสร้างภายในช่องท้อง`, modern: `ลำไส้เล็ก (Small Intestine): ย่อยและดูดซึมสารอาหาร เช่น ลำไส้เล็กอักเสบ (Enteritis), ภาวะดูดซึมผิดปกติ (Malabsorption), ลำไส้อุดตัน` },
+      { id: 19, name: `อาหารเก่า / อุจจาระ (ลำดับที่ 19)`, group: `organ`, thai: `องค์ประกอบที่สัมพันธ์กับกระบวนการขับถ่าย`, modern: `อุจจาระ (Feces) และการขับถ่ายของลำไส้ใหญ่: ท้องผูก (Constipation), ท้องเสีย (Diarrhea), การเคลื่อนไหวลำไส้ผิดปกติ` },
+      { id: 20, name: `มันสมอง (มัตถเกมัตถลุงคัง)`, group: `organ`, thai: `โครงสร้างภายในศีรษะ`, modern: `เนื้อสมอง (Brain Tissue): เซลล์ประสาทและเซลล์เกลีย เช่น สมองบาดเจ็บ (TBI), โรคหลอดเลือดสมอง (Stroke), โรคเสื่อมของระบบประสาท` }
+    ];
+
+    const PATHO_MECHS = [
+      { id: `injury`, name: `Cellular Injury (การบาดเจ็บของเซลล์)`, desc: `เกิดจากการขาดออกซิเจน สารพิษ การติดเชื้อ หรือแรงกระทำทางกายภาพ จนเซลล์สูญเสียสมดุลพลังงานและโครงสร้าง` },
+      { id: `inflammation`, name: `Inflammation (การอักเสบ)`, desc: `การตอบสนองของเนื้อเยื่อและภูมิคุ้มกัน ทำให้เกิดอาการบวม แดง ร้อน เจ็บ และการทำงานของเนื้อเยื่อผิดปกติ` },
+      { id: `degeneration`, name: `Degeneration (การเสื่อมของเนื้อเยื่อ)`, desc: `ความเสื่อมสภาพของโครงสร้างเนื้อเยื่อจากอายุที่มากขึ้น โรคเรื้อรัง หรือการบาดเจ็บสะสม` },
+      { id: `atrophy`, name: `Atrophy (การฝ่อลีบ)`, desc: `การลดลงของขนาดเซลล์หรือมวลเนื้อเยื่อ เช่น ภาวะมวลกล้ามเนื้อลดลง (Sarcopenia) หรือเนื้อเยื่อขาดการใช้งาน` },
+      { id: `hypertrophy`, name: `Hypertrophy (การเพิ่มขนาดเซลล์)`, desc: `การเพิ่มขนาดของเซลล์แต่ละเซลล์ ทำให้เนื้อเยื่อหรืออวัยวะมีขนาดหนาหรือใหญ่ขึ้นเพื่อรับภาระที่เพิ่มขึ้น` },
+      { id: `hyperplasia`, name: `Hyperplasia (การเพิ่มจำนวนเซลล์)`, desc: `การแบ่งตัวเพิ่มจำนวนเซลล์ ทำให้เนื้อเยื่อหนาหรือมีขนาดเพิ่มขึ้นตามสิ่งกระตุ้น` },
+      { id: `fibrosis`, name: `Fibrosis (การเกิดพังผืด)`, desc: `การสะสมของเนื้อเยื่อเกี่ยวพันมากผิดปกติทดแทนเนื้อเยื่อปกติ เช่น พังผืดตับ (Hepatic Fibrosis) หรือพังผืดในปอด` },
+      { id: `necrosis`, name: `Necrosis (การตายของเนื้อเยื่อ)`, desc: `การตายของเซลล์และเนื้อเยื่ออย่างถาวรจากการบาดเจ็บรุนแรงหรือภาวะขาดเลือด` }
+    ];
+
+    const QUIZ_SCENARIOS = [
+      {
+        id: `q1`,
+        stem: `กรณีที่ 1: ผู้ป่วยมีอาการจุกเสียด อิ่มเร็ว และต่อมามีอาการ “หายใจขัดอก (ลมปรามาศ)” ร่วมกับเหงื่อออกและแน่นหน้าอก ข้อใดคือแนวทางปฏิบัติที่ถูกต้องที่สุดตามการบูรณาการองค์ความรู้?`,
+        options: [
+          { text: `วิเคราะห์สมุฏฐานเตโชธาตุพิการให้ครบทุกขั้นตอนก่อน แล้วจึงค่อยส่งตรวจเพิ่มเติม`, correct: false },
+          { text: `คัดกรองภาวะฉุกเฉินทันที (สัญญาณชีพ, SpO₂, ECG) เพื่อแยก ACS, Asthma หรือ PE ก่อน`, correct: true },
+          { text: `สรุปได้ทันทีว่าเป็นภาวะกระเพาะอาหารระบายอาหารเร็ว (Rapid Gastric Emptying) ร่วมกับกรดไหลย้อน`, correct: false }
+        ],
+        explanation: `ถูกต้อง: เอกสารระบุชัดเจนว่าผู้ป่วยที่มีอาการแน่นหน้าอกเฉียบพลัน หายใจลำบากรุนแรง หยุดหายใจ หรือหมดสติ ต้องได้รับการคัดกรองภาวะฉุกเฉิน (เช่น ACS, Arrhythmia, Asthma, PE) และส่งต่อทันที โดยไม่รอให้ครบขั้นตอนการวิเคราะห์ตามคัมภีร์`
+      },
+      {
+        id: `q2`,
+        stem: `กรณีที่ 2: ข้อใดอธิบายความหมายเชิงเปรียบเทียบของ “ธาตุแตก” และลำดับ “กำเริบ–หย่อน–พิการ–แตก” ได้ถูกต้องที่สุด?`,
+        options: [
+          { text: `ธาตุแตกหมายถึงการแตกฉีกขาดของอวัยวะภายใน (Organ Rupture) หรือ MODS ทุกกรณี และผู้ป่วยต้องผ่านครบทั้ง 4 ระยะตามลำดับ`, correct: false },
+          { text: `ธาตุแตกเทียบเชิงแนวคิดกับการสูญเสียการชดเชยอย่างรุนแรง (Decompensation) แต่ไม่ใช่คำวินิจฉัย MODS โดยอัตโนมัติ และทั้ง 4 สภาวะไม่จำเป็นต้องเรียงตามลำดับ`, correct: true },
+          { text: `ธาตุพิการหมายถึงภาวะอวัยวะล้มเหลว (Organ Failure) โดยตรง ส่วนธาตุหย่อนหมายถึงภาวะช็อก`, correct: false }
+        ],
+        explanation: `ถูกต้อง: “ธาตุแตก” เป็นคำอธิบายความผิดปกติรุนแรงตามบริบทคัมภีร์ซึ่งเทียบเชิงแนวคิดกับการเสียการชดเชย (Decompensation) แต่ไม่เท่ากับ Rupture หรือ MODS โดยอัตโนมัติ และการวินิจฉัย MODS ต้องใช้เกณฑ์ทางคลินิก`
+      },
+      {
+        id: `q3`,
+        stem: `กรณีที่ 3: ผู้ป่วยมาด้วยอาการตัวเหลือง เบื่ออาหาร วิงเวียน และมีเลือดออกจากหูหลังเกิดอุบัติเหตุศีรษะกระแทก ข้อใดคือการประเมินที่ถูกต้อง?`,
+        options: [
+          { text: `อธิบายได้ทั้งหมดด้วยกลุ่มอาการวาโยธาตุพิการตามฤดูเดือน 8–10 เพียงอย่างเดียว`, correct: false },
+          { text: `อาการตัวเหลืองต้องประเมินตับ/ทางเดินน้ำดี/เม็ดเลือดแดงแตก ส่วนเลือดออกจากหูหลังบาดเจ็บศีรษะเป็นภาวะฉุกเฉิน (ระวังการบาดเจ็บกระดูกขมับ) ต้องส่งต่อทันที`, correct: true },
+          { text: `ยืนยันได้จากสีผิวที่เหลืองว่าเกิดภาวะเม็ดเลือดแดงแตก (Hemolysis) แน่นอนแล้ว`, correct: false }
+        ],
+        explanation: `ถูกต้อง: เลือดออกจากหู (Otorrhagia) หลังได้รับบาดเจ็บศีรษะต้องระวังการบาดเจ็บของกระดูกขมับและกะโหลกศีรษะและส่งต่อฉุกเฉินทันที ส่วนตัวเหลืองต้องประเมิน LFT/Bilirubin ไม่สามารถยืนยัน Hemolysis จากสีผิวเพียงอย่างเดียว`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+
+    let currentStateKey = `kamroeb`;
+    let currentElemKey = `pathawi`;
+    let currentWindKey = `uttaranta`;
+    let currentApoId = `di`;
+    let currentPathawiId = 1;
+    let currentPathoMechId = `injury`;
+
+    function renderStateMatrix() {
+      const container = document.getElementById(`state-matrix-output`);
+      if (!container) return;
+      const s = STATE_DATA[currentStateKey];
+      const eLabel = ELEMENT_LABELS[currentElemKey];
+      const exText = s.examples[currentElemKey];
+
+      container.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+          <span class="tag">${s.modernConcept}</span>
+          <span class="kicker" style="margin-bottom: 0;">${eLabel}</span>
+        </div>
+        <h3>${s.name}</h3>
+        <div class="specimen-columns">
+          <div>
+            <span class="field-label">ความหมายเชิงเวชกรรมไทย</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">${s.thaiMeaning}</p>
+          </div>
+          <div>
+            <span class="field-label">การเทียบเคียงทางสรีรวิทยาปัจจุบัน</span>
+            <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">${s.modernDetail}</p>
+          </div>
+        </div>
+        <div class="washi-card" style="background: var(--background); margin-top: var(--space-xs);">
+          <span class="field-label">ตัวอย่างเชิงเปรียบเทียบเฉพาะ ${eLabel}</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">${exText}</p>
+        </div>
+      `;
+    }
+
+    function selectState(key) {
+      if (!STATE_DATA[key]) return;
+      currentStateKey = key;
+      const btns = document.querySelectorAll(`[data-state]`);
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute(`data-state`) === key;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        btn.classList.toggle(`is-active`, active);
+      });
+      renderStateMatrix();
+    }
+
+    function selectElementMatrix(key) {
+      if (!ELEMENT_LABELS[key]) return;
+      currentElemKey = key;
+      const btns = document.querySelectorAll(`[data-elem]`);
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute(`data-elem`) === key;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        btn.classList.toggle(`is-active`, active);
+      });
+      renderStateMatrix();
+    }
+
+    function switchDeathMode(mode) {
+      const panelBoran = document.getElementById(`panel-boran`);
+      const panelPatjuban = document.getElementById(`panel-patjuban`);
+      const btnBoran = document.getElementById(`btn-boran`);
+      const btnPatjuban = document.getElementById(`btn-patjuban`);
+      if (!panelBoran || !panelPatjuban || !btnBoran || !btnPatjuban) return;
+
+      const isBoran = mode === `boran`;
+      panelBoran.style.display = isBoran ? `grid` : `none`;
+      panelPatjuban.style.display = isBoran ? `none` : `grid`;
+
+      btnBoran.setAttribute(`aria-pressed`, isBoran ? `true` : `false`);
+      btnBoran.classList.toggle(`is-active`, isBoran);
+      btnPatjuban.setAttribute(`aria-pressed`, isBoran ? `false` : `true`);
+      btnPatjuban.classList.toggle(`is-active`, !isBoran);
+    }
+
+    function selectWind(key) {
+      if (!WIND_DATA[key]) return;
+      currentWindKey = key;
+      const btns = document.querySelectorAll(`[data-wind]`);
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute(`data-wind`) === key;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        btn.classList.toggle(`is-active`, active);
+      });
+
+      const panel = document.getElementById(`wind-detail-panel`);
+      if (!panel) return;
+      const w = WIND_DATA[key];
+      const tagClass = w.urgent ? `tag tag--urgent` : `tag`;
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+          <span class="${tagClass}">${w.urgencyLabel}</span>
+          <span class="kicker" style="margin-bottom: 0;">ลักษณะอาการ: ${w.symptom}</span>
+        </div>
+        <h3>${w.name}</h3>
+        <div>
+          <span class="field-label">ระบบหรือกลไกที่ควรพิจารณา</span>
+          <p class="prose" style="margin-top: var(--space-xs);">${w.mechanisms}</p>
+        </div>
+        <div>
+          <span class="field-label">แนวทางการประเมินทางคลินิก</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">${w.note}</p>
+        </div>
+      `;
+    }
+
+    function filterWayo(category) {
+      const btns = document.querySelectorAll(`[data-wayo-cat]`);
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute(`data-wayo-cat`) === category;
+        btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        btn.classList.toggle(`is-active`, active);
+      });
+
+      const tbody = document.getElementById(`wayo-tbody`);
+      if (!tbody) return;
+      const filtered = category === `all`
+        ? WAYO_SYMPTOMS
+        : WAYO_SYMPTOMS.filter(function (item) { return item.cat === category; });
+
+      tbody.innerHTML = filtered.map(function (item) {
+        const urgentBadge = item.cat === `bleed` ? ` <span class="tag tag--urgent">ประเมินเฉพาะ</span>` : ``;
+        return `
+          <tr>
+            <td><strong>${item.sym}</strong>${urgentBadge}</td>
+            <td><span class="tag">${item.catLabel}</span></td>
+            <td>${item.mech}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderApoGrid() {
+      const grid = document.getElementById(`apo-grid`);
+      if (!grid) return;
+      grid.innerHTML = APO_DATA.map(function (item, idx) {
+        const active = item.id === currentApoId;
+        return `
+          <button type="button" class="element-tile" aria-pressed="${active ? `true` : `false`}" onclick="selectApo('${item.id}')">
+            <span class="tile-title"><span class="mono-num">${String(idx + 1).padStart(2, `0`)}</span> ${item.name}</span>
+            <span class="tile-sub">พิการ: ${item.symptom}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function selectApo(id) {
+      const found = APO_DATA.find(function (a) { return a.id === id; });
+      if (!found) return;
+      currentApoId = id;
+      renderApoGrid();
+
+      const detail = document.getElementById(`apo-detail`);
+      if (!detail) return;
+      const alertHtml = found.urgent
+        ? `<span class="tag tag--urgent">มีอาการเตือนที่ต้องประเมินเร่งด่วน</span>`
+        : `<span class="tag">เทียบเชิงหน้าที่ระบบสารน้ำและสารคัดหลั่ง</span>`;
+
+      detail.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+          ${alertHtml}
+        </div>
+        <h3>อาโปธาตุ: ${found.name}</h3>
+        <div>
+          <span class="field-label">อาการเมื่อพิการตามคัมภีร์</span>
+          <p class="prose" style="margin-top: var(--space-xs);"><strong>${found.symptom}</strong></p>
+        </div>
+        <div>
+          <span class="field-label">ระบบหรือกลไกที่อาจเกี่ยวข้อง</span>
+          <p class="prose" style="margin-top: var(--space-xs); color: var(--secondary); font-weight: 500;">${found.systems}</p>
+        </div>
+        <div>
+          <span class="field-label">คำอธิบายและข้อระวังทางพยาธิสรีรวิทยา</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">${found.detail}</p>
+        </div>
+      `;
+    }
+
+    function filterPathawi() {
+      const searchEl = document.getElementById(`pathawi-search`);
+      const groupEl = document.getElementById(`pathawi-group`);
+      const grid = document.getElementById(`pathawi-grid`);
+      if (!searchEl || !groupEl || !grid) return;
+
+      const query = searchEl.value.trim().toLowerCase();
+      const group = groupEl.value;
+
+      const filtered = PATHAWI_DATA.filter(function (item) {
+        const matchGroup = group === `all` || item.group === group;
+        const text = (item.name + ` ` + item.thai + ` ` + item.modern).toLowerCase();
+        const matchQuery = !query || text.indexOf(query) !== -1;
+        return matchGroup && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="washi-card"><p class="prose" style="font-size: 0.9375rem;">ไม่พบปถวีธาตุที่ตรงกับคำค้นหา กรุณาล้างคำค้นหาหรือเปลี่ยนกลุ่มโครงสร้าง</p></div>`;
+        return;
+      }
+
+      if (!filtered.some(function (i) { return i.id === currentPathawiId; })) {
+        currentPathawiId = filtered[0].id;
+      }
+
+      grid.innerHTML = filtered.map(function (item) {
+        const active = item.id === currentPathawiId;
+        return `
+          <button type="button" class="element-tile" aria-pressed="${active ? `true` : `false`}" onclick="selectPathawi(${item.id})">
+            <span class="tile-title"><span class="mono-num">${String(item.id).padStart(2, `0`)}</span> ${item.name}</span>
+          </button>
+        `;
+      }).join(``);
+
+      renderPathawiDetail();
+    }
+
+    function selectPathawi(id) {
+      currentPathawiId = id;
+      filterPathawi();
+    }
+
+    function renderPathawiDetail() {
+      const detail = document.getElementById(`pathawi-detail`);
+      if (!detail) return;
+      const item = PATHAWI_DATA.find(function (p) { return p.id === currentPathawiId; });
+      if (!item) return;
+
+      const groupNames = {
+        surface: `โครงสร้างภายนอก`,
+        support: `เนื้อเยื่อค้ำจุนและโครงร่าง`,
+        organ: `อวัยวะภายในและระบบประสาท`
+      };
+
+      detail.innerHTML = `
+        <div>
+          <span class="tag">${groupNames[item.group]} · ลำดับที่ ${item.id}</span>
+        </div>
+        <h3>${item.name}</h3>
+        <div>
+          <span class="field-label">ลักษณะทางเวชกรรมไทย</span>
+          <p class="prose" style="margin-top: var(--space-xs);">${item.thai}</p>
+        </div>
+        <div>
+          <span class="field-label">การเปรียบเทียบทางพยาธิกำเนิดปัจจุบัน</span>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">${item.modern}</p>
+        </div>
+      `;
+    }
+
+    function renderPathoMechs() {
+      const btnContainer = document.getElementById(`patho-mech-buttons`);
+      const detailContainer = document.getElementById(`patho-mech-detail`);
+      if (!btnContainer || !detailContainer) return;
+
+      btnContainer.innerHTML = PATHO_MECHS.map(function (m) {
+        const active = m.id === currentPathoMechId;
+        return `<button type="button" class="btn btn--secondary ${active ? `is-active` : ``}" aria-pressed="${active ? `true` : `false`}" onclick="selectPathoMech('${m.id}')">${m.name}</button>`;
+      }).join(``);
+
+      const activeMech = PATHO_MECHS.find(function (m) { return m.id === currentPathoMechId; });
+      if (activeMech) {
+        detailContainer.innerHTML = `
+          <h4 style="color: var(--secondary);">${activeMech.name}</h4>
+          <p class="prose" style="margin-top: var(--space-xs); font-size: 0.9375rem;">${activeMech.desc}</p>
+        `;
+      }
+    }
+
+    function selectPathoMech(id) {
+      currentPathoMechId = id;
+      renderPathoMechs();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_SCENARIOS.map(function (q) {
+        const optsHtml = q.options.map(function (opt, idx) {
+          return `<button type="button" class="btn" onclick="answerQuiz('${q.id}', ${idx})">${opt.text}</button>`;
+        }).join(``);
+
+        return `
+          <article class="quiz-card" id="card-${q.id}">
+            <h3>${q.stem}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" id="fb-${q.id}" aria-live="polite"></div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qId, optIdx) {
+      const q = QUIZ_SCENARIOS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const opt = q.options[optIdx];
+      const fb = document.getElementById(`fb-${qId}`);
+      const card = document.getElementById(`card-${qId}`);
+      if (!fb || !card) return;
+
+      const btns = card.querySelectorAll(`.quiz-options .btn`);
+      btns.forEach(function (b, idx) {
+        const active = idx === optIdx;
+        b.classList.toggle(`is-active`, active);
+        b.setAttribute(`aria-pressed`, active ? `true` : `false`);
+      });
+
+      fb.classList.remove(`is-correct`, `is-wrong`);
+      fb.classList.add(`is-visible`, opt.correct ? `is-correct` : `is-wrong`);
+      fb.innerHTML = `<strong>${opt.correct ? `คำตอบเหมาะสม` : `ควรทบทวนหลักการ`}</strong> — ${q.explanation}`;
+    }
+
+    function initScrollReveals() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderStateMatrix();
+      selectWind(`uttaranta`);
+      filterWayo(`all`);
+      selectApo(`di`);
+      filterPathawi();
+      renderPathoMechs();
+      renderQuiz();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
