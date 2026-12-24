@@ -33,6 +33,11 @@
   a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
       border-radius:16px;padding:15px 16px;box-shadow:0 1px 3px rgba(28,27,24,.05);transition:.15s}
   a.card:hover{border-color:#c9d2c2;box-shadow:0 6px 20px rgba(74,93,70,.14);transform:translateY(-1px)}
+  a.card.main{grid-column:1 / -1}
+  a.card.sub{border-style:dashed;background:#fbf8ef}
+  a.card.sub .name{font-size:.98rem}
+  a.card.sub .name::before{content:"↳ ";color:var(--muted);font-weight:600}
+  a.card.sub .desc{font-size:.85rem}
   .card .top{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
   .card .name{font-weight:700;font-size:1.04rem}
   .card .desc{color:var(--muted);font-size:.88rem;margin:0}
@@ -59,19 +64,15 @@
 
   <h2>คัมภีร์</h2>
   <div class="grid" data-group>
-    <a class="card" href="samutthan-winitchai.html" data-k="คัมภีร์ สมุฏฐานวินิจฉัย สมุฏฐาน 4 มหาพิกัด ธาตุสมุฏฐาน ฤดูสมุฏฐาน อายุสมุฏฐาน กาลสมุฏฐาน ธาตุ 42 ประการ เตโช วาโย อาโป ปถวี ชาติ จลนะ ภินนะ เจ้าเรือน วัย ปฐมวัย มัชฌิมวัย ปัจฉิมวัย นาฬิกาชีวภาพ">
+    <a class="card main" href="samutthan-winitchai.html" data-k="คัมภีร์ สมุฏฐานวินิจฉัย สมุฏฐาน 4 มหาพิกัด ธาตุสมุฏฐาน ฤดูสมุฏฐาน อายุสมุฏฐาน กาลสมุฏฐาน ธาตุ 42 ประการ เตโช วาโย อาโป ปถวี ชาติ จลนะ ภินนะ เจ้าเรือน วัย ปฐมวัย มัชฌิมวัย ปัจฉิมวัย นาฬิกาชีวภาพ">
       <div class="top"><span class="name">สมุฏฐานวินิจฉัย</span><span class="tag ok">คัมภีร์ที่ 1</span></div>
       <p class="desc">มหาพิกัดสมุฏฐาน 4 ประการ (ธาตุ · ฤดู · อายุ · กาล) · ธาตุ 42 ประการ · กลไก ชาติ–จลนะ–ภินนะ · เทียบเคียงสรีรวิทยาและจังหวะชีวภาพ · แบบทดสอบ</p>
     </a>
-  </div>
-
-  <h2>สื่อภาพประกอบ</h2>
-  <div class="grid" data-group>
-    <a class="card" href="atlas-samutthan.html" data-k="ถอดรหัส คัมภีร์สมุฏฐานวินิจฉัย สไลด์ atlas comparative atlas pathophysiology พยาธิสรีรวิทยา ธาตุ ฤดู อายุ กาล ภาพ">
+    <a class="card sub" href="atlas-samutthan.html" data-k="สื่อภาพ ถอดรหัส คัมภีร์สมุฏฐานวินิจฉัย สไลด์ atlas comparative atlas pathophysiology พยาธิสรีรวิทยา ธาตุ ฤดู อายุ กาล ภาพ">
       <div class="top"><span class="name">ถอดรหัสคัมภีร์สมุฏฐานวินิจฉัย · สไลด์</span><span class="tag">15 ภาพ</span></div>
       <p class="desc">กุญแจเชื่อมโยงเวชกรรมไทยสู่พยาธิสรีรวิทยาการแพทย์ยุคใหม่ · แตะภาพขยายได้</p>
     </a>
-    <a class="card" href="thatu-4-luk-so.html" data-k="ธาตุในร่างกาย ทำไมรวนเป็นลูกโซ่ การ์ตูน คอมมิก ธาตุ 4 กำเริบ หย่อน ลูกโซ่ ภาพ">
+    <a class="card sub" href="thatu-4-luk-so.html" data-k="สื่อภาพ ธาตุในร่างกาย ทำไมรวนเป็นลูกโซ่ การ์ตูน คอมมิก ธาตุ 4 กำเริบ หย่อน ลูกโซ่ ภาพ">
       <div class="top"><span class="name">ธาตุในร่างกาย ทำไมรวนเป็นลูกโซ่</span><span class="tag">การ์ตูน 12 ภาพ</span></div>
       <p class="desc">การ์ตูนสรุป 12 หน้า — อาการเดียวกันเกิดจากธาตุ 4 กำเริบและหย่อนปนกัน</p>
     </a>

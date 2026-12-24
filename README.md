@@ -13,7 +13,7 @@ Pages: https://jom-pharma.github.io/khamphi-wetcha/
 ## เพิ่มคัมภีร์ใหม่
 
 1. วางไฟล์ HTML ของคัมภีร์นั้นที่ root (ตั้งชื่ออังกฤษคั่นขีด เช่น `samutthan-winitchai.html`) และใส่ `<nav class="kv-nav">` กลับมาหน้านี้
-2. เพิ่ม `a.card` ใน `index.html` (มี `data-k` = คำค้น) — คัมภีร์หลักอยู่กลุ่ม "คัมภีร์", สไลด์/การ์ตูนอยู่กลุ่ม "สื่อภาพประกอบ"
+2. เพิ่ม `a.card main` ใน `index.html` (การ์ดคัมภีร์, เต็มแถว) แล้ววางสื่อภาพของคัมภีร์นั้นเป็น `a.card sub` (เส้นประ ↳) ต่อใน grid เดียวกัน — ไม่แยกหัวข้อ/กลุ่มใหม่
 3. อัปเดต `JOM-Pharma.github.io` → `search-index.json` / `search-index-lite.json` / `search.html` + การ์ดใน hub
 
 ## PDF → ภาพ (สไลด์/การ์ตูน)
