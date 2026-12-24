@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+
+  <style id="kv-nav">
+    .kv-nav{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;font-family:'Noto Sans Thai',-apple-system,system-ui,sans-serif}
+    .kv-nav a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid #cfc6b4;
+      background:#fbf8f1;color:#1c1b18;text-decoration:none;font-size:.85rem;font-weight:600;
+      box-shadow:0 4px 14px rgba(28,27,24,.14);transition:.15s}
+    .kv-nav a:hover{background:#1c1b18;color:#f4f1ea;border-color:#1c1b18}
+    @media print{.kv-nav{display:none}}
+  </style>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>คัมภีร์สมุฏฐานวินิจฉัย — หลักการค้นหาที่ตั้งและเหตุแห่งโรค</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Thai-first with Kiln Latin pairings) */
+      --font-headline: 'Noto Serif Thai', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans Thai', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --label-tracking: 0.14em;
+      --btn-tracking: 0.08em;
+
+      /* Semantic & Focus */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+
+      /* Narrative Type Scale (adjusted for Thai vertical metrics) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    .mono-en {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-th {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Title block with Kiln seal stamp */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .display-title {
+      font-size: var(--display-size);
+      line-height: 1.24;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 58ch;
+    }
+    .lede-prose {
+      margin-top: var(--space-lg);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.4;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      border-radius: var(--rounded);
+      user-select: none;
+      justify-self: end;
+    }
+
+    /* Section divider and headings */
+    .folio-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .folio-section.reveal-ready {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .folio-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      line-height: 1.32;
+      font-weight: 600;
+      max-width: 36ch;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+
+    /* Washi spine cards */
+    .washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card.is-moss { border-left: var(--rule-moss-left); }
+    .washi-card.is-cinnabar { border-left: var(--rule-cinnabar-left); }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .title-sm {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .washi-card .body-sm {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline boundary callout */
+    .boundary-note {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .boundary-note.is-caution {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .boundary-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .boundary-note.is-caution .boundary-label {
+      color: var(--tertiary);
+    }
+
+    /* Interactive selector buttons (Kiln square 2px corners, no pills) */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .kiln-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .kiln-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .kiln-btn[aria-pressed="true"],
+    .kiln-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .kiln-btn[aria-pressed="true"] .btn-code,
+    .kiln-btn.is-active .btn-code {
+      color: var(--on-primary);
+      opacity: 0.85;
+    }
+    .btn-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Split panels (asymmetric 2-col) */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-panel-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .specimen-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tag chip (Kiln: 2px radius, outline-variant border) */
+    .kiln-tag {
+      display: inline-block;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive 4-Pillar SVG compass */
+    .svg-frame {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* SVG interactive nodes */
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover {
+      opacity: 0.85;
+    }
+
+    /* Synthesis Simulator */
+    .sim-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .kiln-select {
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      width: 100%;
+    }
+    .kiln-select:hover {
+      background: var(--surface-container);
+    }
+
+    .sim-output {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-panel {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sim-panel.is-thai { border-left: var(--rule-moss-left); }
+    .sim-panel.is-modern { border-left: var(--rule-sumi-left); }
+
+    /* Sub-element ledger list (42 elements) */
+    .element-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .element-item {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      display: flex;
+      gap: var(--space-xs);
+      align-items: baseline;
+    }
+    .element-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Tables (Kiln: 1px sumi rule above/below header, linen between rows) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .kiln-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Filterable Reference Ledger */
+    .ledger-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .search-wrap {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kiln-input {
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    details.kiln-drawer {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.kiln-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      gap: var(--space-md);
+    }
+    details.kiln-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-indicator {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      border: var(--rule-linen);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      flex-shrink: 0;
+    }
+    details.kiln-drawer[open] .drawer-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    /* Timeline / Progression Stages */
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stage-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      border-left-color: var(--tertiary);
+    }
+    .stage-btn[aria-pressed="true"] .stage-sub {
+      color: var(--on-primary);
+      opacity: 0.85;
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+    }
+    .stage-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Quiz / Self-check */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--rule-linen);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .quiz-feedback.is-correct {
+      border-left: var(--rule-moss-left);
+    }
+    .quiz-feedback.is-review {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* Footer */
+    .colophon {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Container query for detail panels */
+    .detail-container { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .split-panel,
+      .split-panel-reverse,
+      .sim-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .folio-section.reveal-ready {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>  <nav class="kv-nav" aria-label="ทางลัด">
+    <a href="./">← คัมภีร์เวช</a>
+    <a href="assets/samutthan-winitchai-summary.jpg" target="_blank" rel="noopener">สรุปหลัก (ภาพ)</a>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- OPENING MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">FOLIO 03 · SAMUTTHAN WINITCHAI</span>
+          <span class="kicker-th">เวชกรรมไทยเทียบเคียงสรีรวิทยาและวงจรชีวภาพ</span>
+        </div>
+        <h1 class="display-title">คัมภีร์สมุฏฐานวินิจฉัย: แผนที่ค้นหาที่ตั้งและเหตุแห่งโรค</h1>
+        <p class="subhead-moss">หลักการวินิจฉัยโรคตามเวชกรรมแผนไทย เปรียบเทียบกับสรีรวิทยา พยาธิสรีรวิทยา และวิทยาศาสตร์ด้านจังหวะชีวภาพของมนุษย์</p>
+        <p class="lede-prose">
+          คัมภีร์สมุฏฐานวินิจฉัยไม่ได้พิจารณาโรคจากอาการเฉพาะหน้าเพียงอย่างเดียว หากแต่มองความเจ็บป่วยเป็นพลวัตที่เกี่ยวพันกันระหว่าง<strong>ธาตุภายในร่างกาย</strong> <strong>การเปลี่ยนแปลงของฤดูกาลและสิ่งแวดล้อม</strong> <strong>ช่วงวัยและกำลังของร่างกาย</strong> ตลอดจน<strong>ช่วงเวลาที่อาการเกิดหรือกำเริบ</strong> เพื่ออธิบายว่าทำไมโรคเดียวกันจึงแสดงอาการแตกต่างกันในแต่ละบุคคล
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="คัมภีร์สมุฏฐานวินิจฉัย หน้า ๑๕๕ ถึง ๒๐๙">สมุฏฐานวินิจฉัย</div>
+    </header>
+
+    <!-- SUMMARY METRICS & CORE PREMISE -->
+    <section aria-label="ภาพรวมโครงสร้างคัมภีร์">
+      <div class="washi-grid">
+        <article class="washi-card">
+          <span class="mono-en">MAHA PHIKAT</span>
+          <div class="value">4 พิกัด</div>
+          <div class="note">ธาตุ · ฤดู · อายุ · กาลสมุฏฐาน</div>
+          <p class="body-sm">กรอบวิเคราะห์สี่มิติที่ต้องประเมินร่วมกันเพื่อค้นหาที่ตั้งและเหตุแห่งโรค</p>
+        </article>
+        <article class="washi-card is-moss">
+          <span class="mono-en">ELEMENTAL CONSTITUENTS</span>
+          <div class="value">42 ประการ</div>
+          <div class="note">เตโช 4 · วาโย 6 · อาโป 12 · ปถวี 20</div>
+          <p class="body-sm">องค์ประกอบย่อยทั้ง 4 กองธาตุ เชื่อมโยงกับสมุฏฐานสำคัญกองละ 3 ประการ</p>
+        </article>
+        <article class="washi-card">
+          <span class="mono-en">DISEASE DYNAMICS</span>
+          <div class="value">3 ระยะ</div>
+          <div class="note">ชาติ · จลนะ · ภินนะ</div>
+          <p class="body-sm">การเริ่มเกิด การเคลื่อนไหวกำเริบ และการเปลี่ยนแปลงรุนแรงของสมุฏฐาน</p>
+        </article>
+        <article class="washi-card is-cinnabar">
+          <span class="mono-en">COMPARATIVE RULE</span>
+          <div class="value">เชิงแนวคิด</div>
+          <div class="note">เทียบเคียง ไม่ใช่การแทนที่ตรงตัว</div>
+          <p class="body-sm">แต่ละธาตุหรือเจ้าเรือนไม่สามารถเทียบเท่าอวัยวะหรือโรคทางชีวการแพทย์เพียงหนึ่งเดียว</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: 4 PILLARS + INTERACTIVE SYNTHESIS -->
+    <section class="folio-section" id="sec-pillars">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">01 · FOUR ETIOLOGICAL COORDINATES</span>
+          <span class="kicker-th">มหาพิกัดสมุฏฐาน 4 ประการ</span>
+        </div>
+        <h2 class="section-heading">อาการเดียวกันในต่างวัย ต่างฤดู และต่างเวลา ย่อมสะท้อนเหตุและกำลังของโรคที่ต่างกัน</h2>
+        <p class="section-lede">
+          มหาพิกัดสมุฏฐานทั้ง 4 ประการทำหน้าที่เป็นแกนอ้างอิงร่วมกันในการวิเคราะห์ผู้ป่วย เลือกแต่ละพิกัดเพื่อสำรวจสิ่งที่คัมภีร์ใช้พิจารณาเทียบกับแนวคิดทางการแพทย์ปัจจุบัน และขอบเขตข้อควรระวังในการเชื่อมโยง
+        </p>
+      </div>
+
+      <div class="tab-row" role="group" aria-label="เลือกพิกัดสมุฏฐาน">
+        <button type="button" class="kiln-btn is-active" id="pillar-btn-thatu" aria-pressed="true" onclick="selectPillar('thatu')">
+          <span class="btn-code">01</span> ธาตุสมุฏฐาน
+        </button>
+        <button type="button" class="kiln-btn" id="pillar-btn-ruedu" aria-pressed="false" onclick="selectPillar('ruedu')">
+          <span class="btn-code">02</span> ฤดูสมุฏฐาน
+        </button>
+        <button type="button" class="kiln-btn" id="pillar-btn-ayu" aria-pressed="false" onclick="selectPillar('ayu')">
+          <span class="btn-code">03</span> อายุสมุฏฐาน
+        </button>
+        <button type="button" class="kiln-btn" id="pillar-btn-kan" aria-pressed="false" onclick="selectPillar('kan')">
+          <span class="btn-code">04</span> กาลสมุฏฐาน
+        </button>
+      </div>
+
+      <div class="split-panel detail-container">
+        <div class="svg-frame">
+          <svg viewBox="0 0 360 320" role="img" aria-label="แผนผังวงล้อมหาพิกัดสมุฏฐาน 4 ประการ">
+            <!-- Outer concentric reference rings -->
+            <circle cx="180" cy="160" r="126" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+            <circle cx="180" cy="160" r="78" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="180" y1="24" x2="180" y2="296" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="44" y1="160" x2="316" y2="160" stroke="var(--outline-variant)" stroke-width="1" />
+
+            <!-- Center core -->
+            <circle cx="180" cy="160" r="36" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="180" y="156" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">ผู้ป่วย</text>
+            <text x="180" y="173" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10">สมุฏฐานรวม</text>
+
+            <!-- Quadrant 1: Top - Thatu -->
+            <g class="svg-node" id="svg-pillar-thatu" onclick="selectPillar('thatu')" tabindex="0" role="button" aria-label="เลือกธาตุสมุฏฐาน">
+              <rect x="122" y="16" width="116" height="44" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="180" y="35" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="13" font-weight="600">1. ธาตุสมุฏฐาน</text>
+              <text x="180" y="51" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="10" opacity="0.88">โครงสร้าง·ของเหลว·ลม·ไฟ</text>
+            </g>
+
+            <!-- Quadrant 2: Right - Ruedu -->
+            <g class="svg-node" id="svg-pillar-ruedu" onclick="selectPillar('ruedu')" tabindex="0" role="button" aria-label="เลือกฤดูสมุฏฐาน">
+              <rect x="242" y="138" width="110" height="44" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="297" y="157" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">2. ฤดูสมุฏฐาน</text>
+              <text x="297" y="173" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10">อากาศและสิ่งแวดล้อม</text>
+            </g>
+
+            <!-- Quadrant 3: Bottom - Ayu -->
+            <g class="svg-node" id="svg-pillar-ayu" onclick="selectPillar('ayu')" tabindex="0" role="button" aria-label="เลือกอายุสมุฏฐาน">
+              <rect x="122" y="260" width="116" height="44" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="180" y="279" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">3. อายุสมุฏฐาน</text>
+              <text x="180" y="295" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10">ช่วงวัยและกำลังกาย</text>
+            </g>
+
+            <!-- Quadrant 4: Left - Kan -->
+            <g class="svg-node" id="svg-pillar-kan" onclick="selectPillar('kan')" tabindex="0" role="button" aria-label="เลือกกาลสมุฏฐาน">
+              <rect x="8" y="138" width="110" height="44" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="63" y="157" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">4. กาลสมุฏฐาน</text>
+              <text x="63" y="173" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10">ช่วงเวลาและวงจรวัน</text>
+            </g>
+          </svg>
+          <p class="svg-caption">คลิกเลือกแต่ละแกนบนแผนผังหรือปุ่มด้านบนเพื่อเทียบกรอบเวชกรรมไทยกับสรีรวิทยาปัจจุบัน</p>
+        </div>
+
+        <div class="specimen-box" id="pillar-detail-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Embedded Interactive Synthesis Tool -->
+      <div>
+        <div class="kicker">
+          <span class="mono-en">INTERACTIVE SYNTHESIS</span>
+          <span class="kicker-th">แบบจำลองประสานพิกัดสมุฏฐาน 4 มิติ</span>
+        </div>
+        <p class="section-lede">
+          ทดลองปรับตัวแปรทั้ง 4 ด้านพร้อมกัน เพื่อสังเกตว่าคัมภีร์สมุฏฐานวินิจฉัยและมุมมองสรีรวิทยาปัจจุบันใช้ข้อมูลบริบทเหล่านี้ประกอบการวิเคราะห์อย่างไร
+        </p>
+      </div>
+
+      <div class="sim-box">
+        <div class="control-stack">
+          <div class="field-group">
+            <label class="field-label" for="sim-age">1. อายุสมุฏฐาน (ช่วงวัยตามคัมภีร์)</label>
+            <select id="sim-age" class="kiln-select" onchange="updateSynthesis()">
+              <option value="pathom">ปฐมวัย (แรกเกิด–16 ปี · เจ้าเรือนเสมหะ)</option>
+              <option value="matchim" selected>มัชฌิมวัย (16–30 ปี · เจ้าเรือนปิตตะ)</option>
+              <option value="patchim">ปัจฉิมวัย (30 ปีขึ้นไป · เจ้าเรือนวาตะ)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-season">2. ฤดูสมุฏฐาน (ระบบฤดู 3)</label>
+            <select id="sim-season" class="kiln-select" onchange="updateSynthesis()">
+              <option value="kimhan">คิมหันตฤดู (ฤดูร้อน)</option>
+              <option value="wasan" selected>วสันตฤดู (ฤดูฝน)</option>
+              <option value="heman">เหมันตฤดู (ฤดูหนาว)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-time">3. กาลสมุฏฐาน (ช่วงเวลาที่อาการเด่น)</label>
+            <select id="sim-time" class="kiln-select" onchange="updateSynthesis()">
+              <option value="morning">เวลาเช้า</option>
+              <option value="noon">เวลากลางวัน</option>
+              <option value="afternoon">เวลาบ่าย</option>
+              <option value="night" selected>เวลากลางคืน</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-element">4. ลักษณะอาการที่เด่นตามกองธาตุ</label>
+            <select id="sim-element" class="kiln-select" onchange="updateSynthesis()">
+              <option value="techo">ความร้อน ความเร่าร้อน หรือการย่อยอาหาร (เตโชธาตุ)</option>
+              <option value="wayo">การเคลื่อนไหว เสียดแทง หรือการหายใจ (วาโยธาตุ)</option>
+              <option value="apo" selected>ความชุ่มชื้น เสมหะ หรือสารคัดหลั่ง (อาโปธาตุ)</option>
+              <option value="pathawi">โครงสร้าง เนื้อ อวัยวะ หรือกากอาหาร (ปถวีธาตุ)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sim-output" id="sim-output" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: THE 4 ELEMENTS (42 CONSTITUENTS + 12 KEY SAMUTTHAN) -->
+    <section class="folio-section" id="sec-elements">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">02 · ELEMENTAL ETIOLOGY (4+6+12+20)</span>
+          <span class="kicker-th">ธาตุสมุฏฐานทั้ง 4 กองและสมุฏฐานสำคัญ</span>
+        </div>
+        <h2 class="section-heading">ธาตุ 4 กองจำแนกกลไกของร่างกาย 42 ประการ พร้อมสมุฏฐานสำคัญกองละ 3 ประการ</h2>
+        <p class="section-lede">
+          คัมภีร์ไม่ได้แยกธาตุตามระบบอวัยวะแบบกายวิภาคสมัยใหม่ แต่จัดกลุ่มตามคุณสมบัติของความร้อน การเคลื่อนไหว ของเหลว และโครงสร้าง เลือกกองธาตุเพื่อดูรายละเอียดองค์ประกอบย่อยทั้งหมดและการเทียบเคียงทางสรีรวิทยา
+        </p>
+      </div>
+
+      <div class="tab-row" role="group" aria-label="เลือกกองธาตุทั้ง 4">
+        <button type="button" class="kiln-btn is-active" id="el-btn-techo" aria-pressed="true" onclick="selectElement('techo')">
+          <span class="btn-code">4+3</span> เตโชธาตุสมุฏฐาน (กองไฟ)
+        </button>
+        <button type="button" class="kiln-btn" id="el-btn-wayo" aria-pressed="false" onclick="selectElement('wayo')">
+          <span class="btn-code">6+3</span> วาโยธาตุสมุฏฐาน (กองลม)
+        </button>
+        <button type="button" class="kiln-btn" id="el-btn-apo" aria-pressed="false" onclick="selectElement('apo')">
+          <span class="btn-code">12+3</span> อาโปธาตุสมุฏฐาน (กองน้ำ)
+        </button>
+        <button type="button" class="kiln-btn" id="el-btn-pathawi" aria-pressed="false" onclick="selectElement('pathawi')">
+          <span class="btn-code">20+3</span> ปถวีธาตุสมุฏฐาน (กองดิน)
+        </button>
+      </div>
+
+      <div id="element-explorer-panel" class="split-panel-reverse detail-container" aria-live="polite">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Filterable Ledger of all 42 Classical Sub-elements -->
+      <details class="kiln-drawer">
+        <summary>
+          <span>บัญชีอ้างอิงองค์ประกอบธาตุทั้ง 42 ประการ (ค้นหาและกรองตามกองธาตุ)</span>
+          <span class="drawer-indicator">เปิดตาราง 42 รายการ</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="ledger-controls">
+            <div class="search-wrap">
+              <label class="field-label" for="ledger-search">ค้นหาชื่อบาลี–ไทย หรือความหมาย (เช่น ปิตตัง, หัวใจ, ลมหายใจ)</label>
+              <input type="search" id="ledger-search" class="kiln-input" placeholder="พิมพ์คำค้นหา..." oninput="filterLedger()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ledger-filter">กรองตามกองธาตุ</label>
+              <select id="ledger-filter" class="kiln-select" onchange="filterLedger()">
+                <option value="all">ทั้งหมด (42 ประการ)</option>
+                <option value="เตโชธาตุ">เตโชธาตุ (4 ประการ)</option>
+                <option value="วาโยธาตุ">วาโยธาตุ (6 ประการ)</option>
+                <option value="อาโปธาตุ">อาโปธาตุ (12 ประการ)</option>
+                <option value="ปถวีธาตุ">ปถวีธาตุ (20 ประการ)</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="kiln-table">
+              <thead>
+                <tr>
+                  <th>กองธาตุ</th>
+                  <th>ลำดับ</th>
+                  <th>ชื่อตามคัมภีร์</th>
+                  <th>ความหมาย / คำอธิบาย</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- CHAPTER 3: CHATI - CHALANA - PHINNA -->
+    <section class="folio-section" id="sec-dynamics">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">03 · PATHOPHYSIOLOGICAL PROGRESSION</span>
+          <span class="kicker-th">พลวัตสมุฏฐาน: ชาติ – จลนะ – ภินนะ</span>
+        </div>
+        <h2 class="section-heading">จากจุดเริ่มต้นสู่การกำเริบและภาวะสูญเสียการชดเชย: แผนผังการเปลี่ยนแปลงที่ไม่ได้เดินเป็นเส้นตรงเสมอไป</h2>
+        <p class="section-lede">
+          คัมภีร์ใช้คำสำคัญ 3 คำ ได้แก่ ชาติ จลนะ และภินนะ เพื่ออธิบายการเกิด การเคลื่อนไหวกำเริบ และความเปลี่ยนแปลงรุนแรงของสมุฏฐาน ซึ่งเทียบเคียงได้กับแนวคิดการเริ่มต้น การดำเนินโรค และการล้มเหลวของอวัยวะในพยาธิสรีรวิทยา
+        </p>
+      </div>
+
+      <div class="stage-track" role="group" aria-label="เลือกระยะพลวัตสมุฏฐาน">
+        <button type="button" class="stage-btn" id="stage-btn-chati" aria-pressed="true" onclick="selectStage('chati')">
+          <span class="mono-en">STAGE 01</span>
+          <span class="stage-title">ชาติ — การเริ่มเกิดของสมุฏฐาน</span>
+          <span class="stage-sub">Initiation · Onset</span>
+        </button>
+        <button type="button" class="stage-btn" id="stage-btn-chalana" aria-pressed="false" onclick="selectStage('chalana')">
+          <span class="mono-en">STAGE 02</span>
+          <span class="stage-title">จลนะ — การเคลื่อนไหวหรือกำเริบ</span>
+          <span class="stage-sub">Progression · Dysregulation</span>
+        </button>
+        <button type="button" class="stage-btn" id="stage-btn-phinna" aria-pressed="false" onclick="selectStage('phinna')">
+          <span class="mono-en">STAGE 03</span>
+          <span class="stage-title">ภินนะ — ความผิดปกติรุนแรงของสมุฏฐาน</span>
+          <span class="stage-sub">Decompensation · Organ Failure</span>
+        </button>
+      </div>
+
+      <div class="split-panel detail-container">
+        <div class="svg-frame">
+          <svg viewBox="0 0 420 230" role="img" aria-label="แผนผังเส้นโค้งความเปลี่ยนแปลงสมุฏฐาน ชาติ จลนะ ภินนะ">
+            <!-- Horizontal gridlines only -->
+            <line x1="40" y1="45" x2="395" y2="45" stroke="var(--outline-variant)" stroke-width="1" />
+            <line x1="40" y1="110" x2="395" y2="110" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="40" y1="175" x2="395" y2="175" stroke="var(--outline)" stroke-width="1" />
+
+            <!-- Axis labels -->
+            <text x="42" y="38" fill="var(--secondary)" font-family="var(--font-body)" font-size="10" font-weight="600">ระดับสมดุลสรีรวิทยาปกติ</text>
+            <text x="42" y="103" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="10">ขอบเขตการชดเชยของร่างกาย</text>
+            <text x="42" y="195" fill="var(--tertiary)" font-family="var(--font-body)" font-size="10" font-weight="600">ภาวะวิกฤต / สูญเสียการชดเชย</text>
+
+            <!-- Trajectory path -->
+            <path d="M 50 52 C 110 52, 130 62, 170 84 C 215 108, 250 100, 295 138 C 328 164, 355 168, 386 172"
+                  fill="none" stroke="var(--outline)" stroke-width="1.75" />
+
+            <!-- Interactive stage markers -->
+            <g class="svg-node" id="svg-stage-chati" onclick="selectStage('chati')" tabindex="0" role="button" aria-label="เลือกระยะชาติ">
+              <circle cx="95" cy="54" r="11" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+              <text x="95" y="58" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="10" font-weight="600">1</text>
+              <text x="95" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="12" font-weight="600">ชาติ</text>
+            </g>
+
+            <g class="svg-node" id="svg-stage-chalana" onclick="selectStage('chalana')" tabindex="0" role="button" aria-label="เลือกระยะจลนะ">
+              <circle cx="220" cy="102" r="9" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="220" y="106" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">2</text>
+              <text x="220" y="128" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="12" font-weight="600">จลนะ</text>
+            </g>
+
+            <g class="svg-node" id="svg-stage-phinna" onclick="selectStage('phinna')" tabindex="0" role="button" aria-label="เลือกระยะภินนะ">
+              <circle cx="348" cy="166" r="9" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="348" y="170" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" font-weight="600">3</text>
+              <text x="348" y="148" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-headline)" font-size="12" font-weight="600">ภินนะ</text>
+            </g>
+          </svg>
+          <p class="svg-caption">
+            ข้อสังเกต: แผนผังนี้จัดลำดับเพื่อช่วยเรียนรู้ ไม่ได้หมายความว่าทุกโรคต้องดำเนินผ่านทั้งสามระยะตามลำดับเสมอไป
+          </p>
+        </div>
+
+        <div class="specimen-box" id="stage-detail-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: SEASONAL & CIRCADIAN RHYTHMS -->
+    <section class="folio-section" id="sec-rhythms">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">04 · SEASONAL &amp; CIRCADIAN BIOLOGY</span>
+          <span class="kicker-th">ฤดูสมุฏฐานและกาลสมุฏฐานกับวงจรชีวภาพ</span>
+        </div>
+        <h2 class="section-heading">ร่างกายไม่ได้แยกออกจากสภาพอากาศและเวลา: การปรับตัวตามฤดูกาลและนาฬิกาชีวภาพ 24 ชั่วโมง</h2>
+        <p class="section-lede">
+          ทั้งฤดูสมุฏฐาน (ระบบฤดู 3 และฤดู 6) และกาลสมุฏฐานสะท้อนความเข้าใจว่าร่างกายตอบสนองต่อสิ่งแวดล้อมและเวลาตลอดวัน ซึ่งวิทยาศาสตร์ปัจจุบันอธิบายผ่านความแปรปรวนตามฤดูกาล (Seasonal Variation) และจังหวะชีวภาพรอบวัน (Circadian Timing System)
+        </p>
+      </div>
+
+      <!-- 4A: Seasonal Explorer -->
+      <div class="specimen-box">
+        <div class="kicker">
+          <span class="mono-en">PART A · SEASONAL ETIOLOGY</span>
+          <span class="kicker-th">ฤดูสมุฏฐาน: ระบบฤดู 3 และมุมมองฤดู 6</span>
+        </div>
+        <div class="tab-row" role="group" aria-label="เลือกฤดูกาล">
+          <button type="button" class="kiln-btn is-active" id="season-btn-kimhan" aria-pressed="true" onclick="selectSeason('kimhan')">คิมหันตฤดู (ฤดูร้อน)</button>
+          <button type="button" class="kiln-btn" id="season-btn-wasan" aria-pressed="false" onclick="selectSeason('wasan')">วสันตฤดู (ฤดูฝน)</button>
+          <button type="button" class="kiln-btn" id="season-btn-heman" aria-pressed="false" onclick="selectSeason('heman')">เหมันตฤดู (ฤดูหนาว)</button>
+          <button type="button" class="kiln-btn" id="season-btn-six" aria-pressed="false" onclick="selectSeason('six')">ระบบฤดู 6 (ช่วงเปลี่ยนฤดู)</button>
+        </div>
+        <div id="season-detail-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- 4 Physiological Systems Affected by Seasons -->
+      <div class="washi-grid">
+        <article class="washi-card is-moss">
+          <span class="mono-en">THERMOREGULATION</span>
+          <h3 class="title-sm">ระบบควบคุมอุณหภูมิ</h3>
+          <p class="body-sm">ปรับการไหลเวียนเลือดผิวหนัง การขับเหงื่อ และการสร้างความร้อนเพื่อรักษาอุณหภูมิแกนกลาง</p>
+        </article>
+        <article class="washi-card">
+          <span class="mono-en">IMMUNE SYSTEM</span>
+          <h3 class="title-sm">ระบบภูมิคุ้มกัน</h3>
+          <p class="body-sm">พบความแปรปรวนตามฤดูกาลของเซลล์ภูมิคุ้มกัน ตัวบ่งชี้การอักเสบ และการแสดงออกของยีนบางกลุ่ม</p>
+        </article>
+        <article class="washi-card is-moss">
+          <span class="mono-en">ENDOCRINE &amp; CIRCADIAN</span>
+          <h3 class="title-sm">ต่อมไร้ท่อและจังหวะชีวภาพ</h3>
+          <p class="body-sm">ระยะเวลาการได้รับแสง (Photoperiod) และรูปแบบหลับ–ตื่นสัมพันธ์กับการหลั่งฮอร์โมนตามละติจูด</p>
+        </article>
+        <article class="washi-card">
+          <span class="mono-en">RESPIRATORY TRACT</span>
+          <h3 class="title-sm">ระบบทางเดินหายใจ</h3>
+          <p class="body-sm">อุณหภูมิ ความชื้น สารก่อภูมิแพ้ และการหมุนเวียนของเชื้อก่อโรคสัมพันธ์กับความถี่และอาการ</p>
+        </article>
+      </div>
+
+      <!-- 4B: Chronobiology & Kan Samutthan -->
+      <div class="split-panel detail-container">
+        <div class="svg-frame">
+          <div class="kicker">
+            <span class="mono-en">PART B · CHRONOBIOLOGY</span>
+            <span class="kicker-th">กาลสมุฏฐานกับระบบจังหวะชีวภาพ 24 ชม.</span>
+          </div>
+          <svg viewBox="0 0 360 280" role="img" aria-label="นาฬิกาชีวภาพ 24 ชั่วโมงและช่วงเวลากาลสมุฏฐาน">
+            <circle cx="180" cy="140" r="102" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <circle cx="180" cy="140" r="56" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="180" y="135" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">SCN · Hypothalamus</text>
+            <text x="180" y="152" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="10">ศูนย์ควบคุม ~24 ชม.</text>
+
+            <!-- 4 Time Period Clickable Arcs/Nodes -->
+            <g class="svg-node" id="svg-time-morning" onclick="selectTime('morning')" tabindex="0" role="button" aria-label="เลือกเวลาเช้า">
+              <rect x="200" y="24" width="118" height="40" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="259" y="42" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="12" font-weight="600">เวลาเช้า</text>
+              <text x="259" y="56" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="9.5" opacity="0.88">เริ่มตื่น · ฮอร์โมน · ความดัน</text>
+            </g>
+
+            <g class="svg-node" id="svg-time-noon" onclick="selectTime('noon')" tabindex="0" role="button" aria-label="เลือกเวลากลางวัน">
+              <rect x="234" y="182" width="116" height="40" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="292" y="200" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="12" font-weight="600">เวลากลางวัน</text>
+              <text x="292" y="214" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="9.5">เผาผลาญ · ทางเดินอาหาร</text>
+            </g>
+
+            <g class="svg-node" id="svg-time-afternoon" onclick="selectTime('afternoon')" tabindex="0" role="button" aria-label="เลือกเวลาบ่าย">
+              <rect x="10" y="182" width="116" height="40" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="68" y="200" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="12" font-weight="600">เวลาบ่าย</text>
+              <text x="68" y="214" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="9.5">อุณหภูมิกาย · ประสาทอัตโนมัติ</text>
+            </g>
+
+            <g class="svg-node" id="svg-time-night" onclick="selectTime('night')" tabindex="0" role="button" aria-label="เลือกเวลากลางคืน">
+              <rect x="42" y="24" width="118" height="40" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+              <text x="101" y="42" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="12" font-weight="600">เวลากลางคืน</text>
+              <text x="101" y="56" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="9.5">วงจรหลับ · ฟื้นฟู · ภูมิคุ้มกัน</text>
+            </g>
+          </svg>
+          <p class="svg-caption">
+            เลือกช่วงเวลาเพื่อดูการเชื่อมโยงระหว่างกาลสมุฏฐานกับ Chronobiology และ Chronomedicine
+          </p>
+        </div>
+
+        <div class="specimen-box" id="time-detail-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: AGE-RELATED ETIOLOGY (3 LIFE STAGES) -->
+    <section class="folio-section" id="sec-age">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">05 · AGE-RELATED ETIOLOGY</span>
+          <span class="kicker-th">อายุสมุฏฐาน: วัย สมุฏฐานเจ้าเรือน และกำลังของร่างกาย</span>
+        </div>
+        <h2 class="section-heading">สามช่วงวัยตามกรอบคัมภีร์: ปฐมวัย มัชฌิมวัย และปัจฉิมวัย กับการเปลี่ยนแปลงทางสรีรวิทยา</h2>
+        <p class="section-lede">
+          คัมภีร์แบ่งช่วงอายุเป็น 3 ระยะโดยกำหนดสมุฏฐานเจ้าเรือนต่างกัน ขณะที่การแพทย์ปัจจุบันพิจารณาการเจริญเติบโตของอวัยวะ ความสามารถสำรองทางสรีรวิทยา (Physiological Reserve) และเภสัชจลนศาสตร์ที่เปลี่ยนตามวัย
+        </p>
+      </div>
+
+      <div class="stage-track" role="group" aria-label="เลือกช่วงวัยตามอายุสมุฏฐาน">
+        <button type="button" class="stage-btn" id="age-btn-pathom" aria-pressed="true" onclick="selectAge('pathom')">
+          <span class="mono-en">0 – 16 YEARS</span>
+          <span class="stage-title">ปฐมวัย · เจ้าเรือนเสมหะ</span>
+          <span class="stage-sub">แรกเกิดถึง 16 ปี</span>
+        </button>
+        <button type="button" class="stage-btn" id="age-btn-matchim" aria-pressed="false" onclick="selectAge('matchim')">
+          <span class="mono-en">16 – 30 YEARS</span>
+          <span class="stage-title">มัชฌิมวัย · เจ้าเรือนปิตตะ</span>
+          <span class="stage-sub">อายุ 16–30 ปี</span>
+        </button>
+        <button type="button" class="stage-btn" id="age-btn-patchim" aria-pressed="false" onclick="selectAge('patchim')">
+          <span class="mono-en">30+ YEARS</span>
+          <span class="stage-title">ปัจฉิมวัย · เจ้าเรือนวาตะ</span>
+          <span class="stage-sub">อายุ 30 ปีขึ้นไป</span>
+        </button>
+      </div>
+
+      <div class="split-panel-reverse detail-container">
+        <div class="specimen-box" id="age-detail-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="svg-frame">
+          <svg viewBox="0 0 360 230" role="img" aria-label="แผนผังเปรียบเทียบช่วงวัยในคัมภีร์กับความสามารถสำรองทางสรีรวิทยา">
+            <!-- Axes -->
+            <line x1="40" y1="30" x2="40" y2="180" stroke="var(--outline)" stroke-width="1" />
+            <line x1="40" y1="180" x2="340" y2="180" stroke="var(--outline)" stroke-width="1" />
+
+            <!-- Highlight band -->
+            <rect id="age-band-highlight" x="40" y="30" width="95" height="150" fill="var(--surface-container)" opacity="0.85" />
+
+            <!-- Age division dividers -->
+            <line x1="135" y1="30" x2="135" y2="180" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3" />
+            <line x1="225" y1="30" x2="225" y2="180" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 3" />
+
+            <!-- Conceptual curves -->
+            <path d="M 45 145 C 85 95, 115 55, 165 48 C 215 44, 260 66, 330 112"
+                  fill="none" stroke="var(--data-1)" stroke-width="2" />
+            <text x="175" y="38" fill="var(--secondary)" font-family="var(--font-body)" font-size="10" font-weight="600">การเจริญสมบูรณ์ &amp; Physiological Reserve</text>
+
+            <!-- Labels along X axis -->
+            <text x="88" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="600">ปฐมวัย</text>
+            <text x="88" y="213" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="9.5">เสมหะ (0–16 ปี)</text>
+
+            <text x="180" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="600">มัชฌิมวัย</text>
+            <text x="180" y="213" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-body)" font-size="9.5">ปิตตะ (16–30 ปี)</text>
+
+            <text x="282" y="198" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="600">ปัจฉิมวัย</text>
+            <text x="282" y="213" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="9.5">วาตะ (30 ปี+)</text>
+          </svg>
+          <p class="svg-caption">
+            เส้นโค้งแสดงแนวคิดการพัฒนาและการเปลี่ยนแปลงความสามารถสำรองตามช่วงวัย โดยการเริ่มปัจฉิมวัยที่อายุ 30 ปีเป็นเกณฑ์ของคัมภีร์ ไม่ใช่เกณฑ์วัยสูงอายุทางการแพทย์ปัจจุบัน
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: CONCEPTUAL SELF-CHECK -->
+    <section class="folio-section" id="sec-check">
+      <div>
+        <div class="kicker">
+          <span class="mono-en">06 · CONCEPTUAL VERIFICATION</span>
+          <span class="kicker-th">ทบทวนขอบเขตการเชื่อมโยงคัมภีร์กับการแพทย์ปัจจุบัน</span>
+        </div>
+        <h2 class="section-heading">หลักคิดสำคัญในการประยุกต์ใช้: รู้จุดเชื่อมโยงและไม่เหมารวมข้ามระบบ</h2>
+        <p class="section-lede">
+          ลองตอบคำถามเชิงแนวคิด 3 ข้อต่อไปนี้ เพื่อตรวจสอบความเข้าใจเรื่องขอบเขตระหว่างเวชกรรมแผนไทยกับชีวการแพทย์สมัยใหม่
+        </p>
+      </div>
+
+      <div class="washi-grid" id="quiz-container">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- COLOPHON / SOURCES -->
+    <footer class="colophon">
+      <div class="kicker">
+        <span class="mono-en">SOURCE ATTRIBUTION</span>
+        <span class="kicker-th">อ้างอิงเนื้อหาต้นฉบับ</span>
+      </div>
+      <p>
+        เนื้อหาทั้งหมดในหน้านี้เรียบเรียงและสังเคราะห์จากเอกสาร <strong>03 คัมภีร์สมุฏฐานวินิจฉัย (หน้า 155–209)</strong> เรื่อง หลักการค้นหาที่ตั้งและเหตุแห่งโรค: การวินิจฉัยโรคตามเวชกรรมไทย เปรียบเทียบสรีรวิทยา พยาธิสรีรวิทยา และวงจรชีวภาพของมนุษย์
+      </p>
+      <p>
+        หมายเหตุ: สื่อการเรียนรู้นี้จัดทำขึ้นเพื่อทำความเข้าใจกรอบแนวคิดเชิงเปรียบเทียบเท่านั้น ไม่ใช่เครื่องมือสำหรับวินิจฉัยหรือสั่งการรักษาโรคแทนบุคลากรทางการแพทย์
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA (Strictly grounded in 03 คัมภีร์สมุฏฐานวินิจฉัย, p. 155-209)
+    // =========================================================================
+
+    const PILLARS = {
+      thatu: {
+        code: `01 · ELEMENTAL ETIOLOGY`,
+        title: `ธาตุสมุฏฐาน — การวิเคราะห์ธาตุที่เป็นเหตุแห่งโรค`,
+        thaiItems: [
+          `ปถวีธาตุ — โครงสร้าง ความแข็ง และความคงรูปของร่างกาย`,
+          `อาโปธาตุ — ของเหลว ความชุ่มชื้น และการหล่อเลี้ยง`,
+          `วาโยธาตุ — การเคลื่อนไหว การผลักดัน และการนำ`,
+          `เตโชธาตุ — ความร้อน การย่อย และการแปรสภาพ`,
+          `ต้องพิจารณาลักษณะอาการร่วมกับสภาวะกำเริบ หย่อน หรือพิการตามบริบทของคัมภีร์`
+        ],
+        modernItems: [
+          `Structure (โครงสร้างของร่างกาย)`,
+          `Fluid Balance (สมดุลสารน้ำ)`,
+          `Movement and Regulation (การเคลื่อนไหวและการควบคุมการทำงาน)`,
+          `Metabolism (กระบวนการเผาผลาญ)`,
+          `Thermoregulation (การควบคุมอุณหภูมิร่างกาย)`,
+          `เปรียบเทียบเชิงแนวคิดกับการวิเคราะห์ Structure & Function และกลไก Pathophysiology`
+        ],
+        caution: `ธาตุสมุฏฐานไม่ใช่การวินิจฉัยโรคทางชีวการแพทย์ และไม่สามารถเทียบธาตุแต่ละชนิดกับระบบอวัยวะหนึ่งระบบใดโดยตรง`
+      },
+      ruedu: {
+        code: `02 · SEASONAL ETIOLOGY`,
+        title: `ฤดูสมุฏฐาน — การวิเคราะห์ฤดูกาลและสิ่งแวดล้อม`,
+        thaiItems: [
+          `พิจารณาความสัมพันธ์ระหว่างฤดูร้อน ฤดูฝน ฤดูหนาว และระบบฤดู 6 กับการเจ็บป่วย`,
+          `ประเมินปัจจัยอุณหภูมิสิ่งแวดล้อม ความชื้น ฝน และการเปลี่ยนแปลงของอากาศ`,
+          `ร่วมกับการสัมผัสเชื้อโรคหรือสารก่อภูมิแพ้ และพฤติกรรมการดำรงชีวิตตามฤดูกาล`
+        ],
+        modernItems: [
+          `Seasonal Variation (ความแปรปรวนตามฤดูกาล)`,
+          `Thermoregulation & Fluid Loss (การควบคุมอุณหภูมิและสมดุลน้ำ)`,
+          `Daylight Exposure & Seasonal Physiology (แสงธรรมชาติและสรีรวิทยาตามฤดู)`,
+          `Pathogen & Allergen Exposure (รูปแบบการติดเชื้อและสารก่อภูมิแพ้ตามฤดูกาล)`
+        ],
+        caution: `ความสัมพันธ์ขึ้นอยู่กับโรค ภูมิประเทศ และลักษณะการสัมผัสของแต่ละบุคคล ไม่ใช่ข้อยืนยันว่าฤดูหนึ่งทำให้เกิดโรคชนิดใดโดยตรงเสมอไป`
+      },
+      ayu: {
+        code: `03 · AGE-RELATED ETIOLOGY`,
+        title: `อายุสมุฏฐาน — การวิเคราะห์วัยและกำลังของร่างกาย`,
+        thaiItems: [
+          `แบ่งช่วงวัยตามคัมภีร์เป็น 3 ระยะ: ปฐมวัย (วัยต้น) มัชฌิมวัย (วัยกลาง) และปัจฉิมวัย (วัยปลาย)`,
+          `แต่ละช่วงวัยมีลักษณะของร่างกาย กำลัง และแนวโน้มความผิดปกติแตกต่างกัน`,
+          `เด็ก ผู้ใหญ่ และผู้สูงอายุอาจแสดงอาการของโรคเดียวกันแตกต่างกัน`
+        ],
+        modernItems: [
+          `Developmental Physiology & Growth (สรีรวิทยาการเจริญเติบโต)`,
+          `Organ Maturation (การเจริญสมบูรณ์ของอวัยวะ)`,
+          `Endocrine Changes (การเปลี่ยนแปลงของระบบต่อมไร้ท่อ)`,
+          `Immune System Development and Aging (พัฒนาการและความเสื่อมของภูมิคุ้มกัน)`,
+          `Physiological Reserve & Age-related Pharmacokinetics (กำลังสำรองและเภสัชจลนศาสตร์ตามวัย)`
+        ],
+        caution: `อายุเป็นปัจจัยสำคัญทั้งในการวินิจฉัย ประเมินความรุนแรง และเลือกแนวทางรักษา แต่ลักษณะของร่างกายยังขึ้นกับสุขภาพพื้นฐาน พันธุกรรม และพฤติกรรมด้วย`
+      },
+      kan: {
+        code: `04 · TIME-RELATED ETIOLOGY`,
+        title: `กาลสมุฏฐาน — การวิเคราะห์ช่วงเวลาที่อาการเกิดหรือกำเริบ`,
+        thaiItems: [
+          `พิจารณาช่วงเวลาที่อาการเกิดหรือกำเริบ ได้แก่ เวลาเช้า เวลากลางวัน เวลาบ่าย และเวลากลางคืน`,
+          `ต้องอาศัยการแบ่งช่วงเวลาตามระบบที่ใช้ในคัมภีร์เป็นหลัก`
+        ],
+        modernItems: [
+          `Chronobiology & Circadian Timing System (~24 ชั่วโมง) ที่ควบคุมโดย SCN ใน Hypothalamus และ Peripheral Clocks`,
+          `Sleep–Wake Cycle และ Hormonal Secretion`,
+          `Body Temperature, Metabolism และ Blood Pressure`,
+          `Autonomic Tone, Immune Function และ GI Function`,
+          `Chronomedicine: ช่วงเวลาอาจสัมพันธ์กับอาการและการตอบสนองต่อยาบางชนิด`
+        ],
+        caution: `เปรียบเทียบได้ในระดับแนวคิดเท่านั้น ไม่ใช่ระบบเดียวกันโดยตรง และไม่ควรนำช่วงเวลาทางนาฬิกาปัจจุบันไปกำหนดแทนกรอบคัมภีร์โดยไม่มีหลักฐาน`
+      }
+    };
+
+    const ELEMENTS = {
+      techo: {
+        code: `4 + 3 CONSTITUENTS`,
+        name: `เตโชธาตุสมุฏฐาน — กองธาตุไฟ`,
+        summary: `สัมพันธ์กับความอบอุ่น ความร้อน การย่อยอาหาร และการเปลี่ยนแปลงของร่างกายตามแนวคิดเวชกรรมไทย`,
+        subTitle: `จตุกาลเตโช — เตโชธาตุ 4 ประการ`,
+        subItems: [
+          { name: `สันตัปปัคคี`, desc: `ไฟที่ทำให้ร่างกายอบอุ่น` },
+          { name: `ปริทัยหัคคี`, desc: `ไฟที่ทำให้เกิดความร้อนหรือความเร่าร้อนภายใน` },
+          { name: `ชิรณัคคี`, desc: `ไฟที่สัมพันธ์กับความแก่และความเสื่อมตามวัย` },
+          { name: `ปริณามัคคี`, desc: `ไฟที่สัมพันธ์กับการย่อยและแปรสภาพอาหาร` }
+        ],
+        keyTitle: `สมุฏฐานสำคัญ 3 ประการ (เตโชธาตุสมุฏฐาน)`,
+        keyItems: [
+          {
+            name: `1. พัทธปิตตะ — ดีในฝัก`,
+            thai: `เป็นการจำแนกปิตตะที่มีลักษณะอยู่ภายในฝักหรือที่รองรับตามแนวคิดของคัมภีร์`,
+            modern: `อาจนำระบบตับและทางเดินน้ำดี (Hepatobiliary System) มาใช้ประกอบการอธิบายเชิงกายวิภาคได้`,
+            caution: `ไม่ควรถือว่าพัทธปิตตะเท่ากับน้ำดีในถุงน้ำดีโดยตรงในทุกบริบท`
+          },
+          {
+            name: `2. อพัทธปิตตะ — ดีนอกฝัก`,
+            thai: `เป็นการจำแนกปิตตะที่มิได้อยู่ในฝักตามกรอบคำอธิบายของคัมภีร์`,
+            modern: `อาจพิจารณาหน้าที่ของน้ำดี การหลั่งสาร และกระบวนการย่อยอาหาร`,
+            caution: `ไม่สามารถระบุว่าอพัทธปิตตะเป็นของเหลวหรือสารชีวเคมีชนิดใดชนิดหนึ่งได้โดยตรง`
+          },
+          {
+            name: `3. กำเดา — เปลวแห่งความร้อน`,
+            thai: `เป็นแนวคิดที่สัมพันธ์กับความร้อนและสภาวะร้อนของร่างกายตามเวชกรรมไทย`,
+            modern: `อาจพิจารณา Thermoregulation, Heat Production และ Febrile Response`,
+            caution: `กำเดาไม่ได้หมายถึงไข้หรืออุณหภูมิร่างกายสูงเพียงอย่างเดียว`
+          }
+        ],
+        modernTags: [
+          `Thermoregulation (ควบคุมอุณหภูมิ)`,
+          `Heat Production (สร้างความร้อน)`,
+          `Digestive Function (ระบบย่อยอาหาร)`,
+          `Cellular Metabolism (เผาผลาญระดับเซลล์)`,
+          `Biological Aging (ความสูงวัยทางชีววิทยา)`
+        ],
+        overallNote: `การวิเคราะห์เตโชธาตุควรพิจารณาลักษณะอาการร้อน เย็น การย่อยอาหาร และการเปลี่ยนแปลงของร่างกายร่วมกับการตรวจหาสาเหตุทางการแพทย์`
+      },
+      wayo: {
+        code: `6 + 3 CONSTITUENTS`,
+        name: `วาโยธาตุสมุฏฐาน — กองธาตุลม`,
+        summary: `สัมพันธ์กับการเคลื่อนไหว การผลักดัน การนำ และการดำรงหน้าที่ของร่างกายตามแนวคิดเวชกรรมไทย`,
+        subTitle: `ฉกาลวาโย — วาโยธาตุ 6 ประการ`,
+        subItems: [
+          { name: `อุทธังคมาวาตา`, desc: `ลมที่พัดขึ้นเบื้องบน` },
+          { name: `อโธคมาวาตา`, desc: `ลมที่พัดลงเบื้องล่าง` },
+          { name: `กุจฉิสยาวาตา`, desc: `ลมที่อยู่ในท้อง` },
+          { name: `โกฏฐาสยาวาตา`, desc: `ลมที่อยู่ในลำไส้หรือช่องภายในทางเดินอาหาร` },
+          { name: `อังคมังคานุสารีวาตา`, desc: `ลมที่เคลื่อนไปตามส่วนต่าง ๆ ของร่างกาย` },
+          { name: `อัสสาสะปัสสาสะวาตา`, desc: `ลมหายใจเข้าและออก` }
+        ],
+        keyTitle: `สมุฏฐานสำคัญ 3 ประการ (วาโยธาตุสมุฏฐาน)`,
+        keyItems: [
+          {
+            name: `1. หทัยวาตะ — ลมที่สัมพันธ์กับหัวใจ`,
+            thai: `เป็นการจำแนกวาโยที่สัมพันธ์กับบริเวณหัวใจตามกรอบคัมภีร์`,
+            modern: `อาจพิจารณา Cardiac Function, Heart Rate Regulation และ Autonomic Nervous System`,
+            caution: `หทัยวาตะไม่ใช่ชื่อเรียกของกระแสไฟฟ้าหัวใจหรือระบบประสาทที่ควบคุมหัวใจโดยตรง`
+          },
+          {
+            name: `2. สัตถกวาตะ — ลมที่มีลักษณะเสียดแทง`,
+            thai: `เป็นการจำแนกวาโยที่สัมพันธ์กับลักษณะอาการเสียดแทงตามคำอธิบายของคัมภีร์`,
+            modern: `อาจพิจารณากลไก Pain Perception, Neuropathic Pain และอาการปวดจากกล้ามเนื้อหรืออวัยวะภายใน`,
+            caution: `อาการปวดเสียดแทงไม่สามารถระบุสาเหตุได้จากลักษณะปวดเพียงอย่างเดียว`
+          },
+          {
+            name: `3. สุมนาวาตะ — ลมในแนวเส้น`,
+            thai: `เป็นการจำแนกวาโยที่สัมพันธ์กับแนวเส้นตามระบบความรู้ของเวชกรรมไทย`,
+            modern: `อาจพิจารณาการทำงานของระบบประสาทและกล้ามเนื้อ (Neuromuscular Function) และการเคลื่อนไหว`,
+            caution: `เส้นสุมนาไม่ควรถูกเทียบตรงกับเส้นประสาทหรือโครงสร้างทางกายวิภาคเส้นใดเส้นหนึ่งโดยไม่มีหลักฐานรองรับ`
+          }
+        ],
+        modernTags: [
+          `Motor Control (ควบคุมการเคลื่อนไหว)`,
+          `Autonomic Nervous System (ประสาทอัตโนมัติ)`,
+          `GI Motility (การเคลื่อนไหวทางเดินอาหาร)`,
+          `Respiratory Mechanics (กลศาสตร์การหายใจ)`,
+          `Neuromuscular Function (ประสาทและกล้ามเนื้อ)`
+        ],
+        overallNote: `วาโยธาตุเป็นกรอบอธิบายการเคลื่อนไหวหลายลักษณะ จึงไม่ควรตีความว่าเท่ากับระบบประสาทหรือแก๊สในทางเดินอาหารโดยตรง`
+      },
+      apo: {
+        code: `12 + 3 CONSTITUENTS`,
+        name: `อาโปธาตุสมุฏฐาน — กองธาตุน้ำ`,
+        summary: `สัมพันธ์กับความชุ่มชื้น การหล่อเลี้ยง และองค์ประกอบที่มีลักษณะเป็นของเหลวหรือสารคัดหลั่งตามแนวคิดเวชกรรมไทย`,
+        subTitle: `ทวาทศอาโป — อาโปธาตุ 12 ประการ`,
+        subItems: [
+          { name: `ปิตตัง`, desc: `ดี` },
+          { name: `เสมหัง`, desc: `เสมหะ` },
+          { name: `ปุพโพ`, desc: `หนอง` },
+          { name: `โลหิตัง`, desc: `โลหิต` },
+          { name: `เสโท`, desc: `เหงื่อ` },
+          { name: `เมโท`, desc: `มันข้น` },
+          { name: `อัสสุ`, desc: `น้ำตา` },
+          { name: `วสา`, desc: `มันเหลว` },
+          { name: `เขโฬ`, desc: `น้ำลาย` },
+          { name: `สิงฆาณิกา`, desc: `น้ำมูก` },
+          { name: `ลสิกา`, desc: `ไขข้อ` },
+          { name: `มุตตัง`, desc: `มูตรหรือปัสสาวะ` }
+        ],
+        keyTitle: `สมุฏฐานสำคัญ 3 ประการ (อาโปธาตุสมุฏฐาน)`,
+        keyItems: [
+          {
+            name: `1. ศอเสมหะ — เสมหะบริเวณลำคอ`,
+            thai: `เป็นการจำแนกเสมหะตามตำแหน่งบริเวณลำคอ`,
+            modern: `อาจพิจารณา Upper Airway Mucus Secretion และการทำงานของเยื่อบุคอหอย (Pharyngeal Mucosa)`,
+            caution: `ศอเสมหะไม่ได้หมายถึงเสมหะจากการติดเชื้อทางเดินหายใจเสมอไป`
+          },
+          {
+            name: `2. อุระเสมหะ — เสมหะบริเวณทรวงอก`,
+            thai: `เป็นการจำแนกเสมหะที่สัมพันธ์กับบริเวณทรวงอก`,
+            modern: `อาจพิจารณา Airway Mucus Production และการกำจัดเมือกโดยระบบขนกวัด (Mucociliary Clearance)`,
+            caution: `ไม่สามารถสรุปว่าอุระเสมหะเท่ากับเสมหะในหลอดลมหรือโรคปอดโดยตรง`
+          },
+          {
+            name: `3. คูถเสมหะ — เสมหะส่วนปลายทางเดินอาหาร`,
+            thai: `เป็นการจำแนกเสมหะที่สัมพันธ์กับบริเวณกากอาหารหรือการขับถ่ายตามกรอบคัมภีร์`,
+            modern: `อาจพิจารณา Intestinal Mucus Secretion และหน้าที่ของเยื่อบุลำไส้ (Intestinal Mucosal Function)`,
+            caution: `ไม่ควรสรุปว่าคูถเสมหะเป็นเมือกในอุจจาระหรือโรคของลำไส้ใหญ่โดยตรงทุกกรณี`
+          }
+        ],
+        modernTags: [
+          `Fluid Balance (สมดุลสารน้ำ)`,
+          `Blood Physiology (สรีรวิทยาของเลือด)`,
+          `Secretory Function (ระบบหลั่งสาร)`,
+          `Renal Function (การทำงานของไต)`,
+          `Mucosal Physiology (สรีรวิทยาเยื่อบุ)`,
+          `Synovial Fluid Function (น้ำไขข้อ)`
+        ],
+        overallNote: `การวิเคราะห์อาโปธาตุต้องพิจารณาว่าสารหรือของเหลวที่กล่าวถึงสัมพันธ์กับอวัยวะและระบบใด เพราะอาโปธาตุไม่ได้หมายถึงของเหลวชนิดเดียวหรือกลไกทางชีววิทยาเดียวกันทั้งหมด`
+      },
+      pathawi: {
+        code: `20 + 3 CONSTITUENTS`,
+        name: `ปถวีธาตุสมุฏฐาน — กองธาตุดิน`,
+        summary: `สัมพันธ์กับโครงสร้าง ความแข็ง ความคงรูป และเนื้อส่วนต่าง ๆ ของร่างกาย`,
+        subTitle: `วีสติปถวี — ปถวีธาตุ 20 ประการ`,
+        subItems: [
+          { name: `เกสา`, desc: `ผม` },
+          { name: `โลมา`, desc: `ขน` },
+          { name: `นขา`, desc: `เล็บ` },
+          { name: `ทันตา`, desc: `ฟัน` },
+          { name: `ตโจ`, desc: `หนัง` },
+          { name: `มังสัง`, desc: `เนื้อ` },
+          { name: `นหารู`, desc: `เอ็น` },
+          { name: `อัฏฐิ`, desc: `กระดูก` },
+          { name: `อัฏฐิมิญชัง`, desc: `เยื่อในกระดูก` },
+          { name: `ปิหกัง`, desc: `ม้าม` },
+          { name: `หทยัง`, desc: `หัวใจ` },
+          { name: `ยกนัง`, desc: `ตับ` },
+          { name: `กิโลมกัง`, desc: `พังผืด` },
+          { name: `วักกัง`, desc: `ไต` },
+          { name: `ปัปผาสัง`, desc: `ปอด` },
+          { name: `อันตัง`, desc: `ลำไส้` },
+          { name: `อันตคุณัง`, desc: `เยื่อหรือส่วนยึดพยุงลำไส้` },
+          { name: `อุทริยัง`, desc: `อาหารใหม่` },
+          { name: `กรีสัง`, desc: `อาหารเก่า` },
+          { name: `มัตถเก มัตถลุงคัง`, desc: `มันสมอง` }
+        ],
+        keyTitle: `สมุฏฐานสำคัญ 3 ประการ (ปถวีธาตุสมุฏฐาน)`,
+        keyItems: [
+          {
+            name: `1. หทัยวัตถุ — ก้อนเนื้อหัวใจ`,
+            thai: `เป็นการจำแนกองค์ประกอบที่สัมพันธ์กับหัวใจตามกรอบเวชกรรมไทย`,
+            modern: `อาจพิจารณา Cardiac Anatomy และกล้ามเนื้อหัวใจ (Myocardium)`,
+            caution: `หทัยวัตถุตามคัมภีร์ไม่ควรถูกเทียบตรงกับกล้ามเนื้อหัวใจทั้งหมดหรือโครงสร้างเฉพาะส่วนโดยไม่มีหลักฐานรองรับ`
+          },
+          {
+            name: `2. อุทริยะ — อาหารใหม่`,
+            thai: `เป็นการจำแนกอาหารที่รับประทานเข้าไปและอยู่ระหว่างกระบวนการย่อยตามแนวคิดเวชกรรมไทย`,
+            modern: `อาจพิจารณา Gastrointestinal Contents และกระบวนการย่อยอาหาร (Digestion)`,
+            caution: `ใช้ร่วมกับการประเมินอาการทางเดินอาหารและภาวะโภชนาการจริง`
+          },
+          {
+            name: `3. กรีสะ — อาหารเก่าหรือกากอาหาร`,
+            thai: `เป็นการจำแนกส่วนของอาหารที่ผ่านกระบวนการย่อยและแปรสภาพจนเป็นกากอาหารตามกรอบคัมภีร์`,
+            modern: `อาจพิจารณา Stool Formation, Colonic Water Absorption และการขับถ่าย (Defecation)`,
+            caution: `ควรแยกแยะจากภาวะผิดปกติทางพยาธิสภาพของลำไส้ด้วยการตรวจทางคลินิก`
+          }
+        ],
+        modernTags: [
+          `Anatomy (กายวิภาคศาสตร์)`,
+          `Histology (จุลกายวิภาคศาสตร์)`,
+          `Musculoskeletal System (กล้ามเนื้อและกระดูก)`,
+          `Organ Structure (โครงสร้างอวัยวะ)`,
+          `Tissue Pathology (พยาธิวิทยาเนื้อเยื่อ)`
+        ],
+        overallNote: `ปถวีธาตุใช้เป็นกรอบพิจารณาโครงสร้างและเนื้อส่วนต่าง ๆ แต่การพบความผิดปกติตามแนวคิดปถวีไม่ได้ยืนยันว่ามีรอยโรคทางกายวิภาคในอวัยวะใดโดยเฉพาะ`
+      }
+    };
+
+    const STAGES = {
+      chati: {
+        code: `STAGE 01 · ชาติ`,
+        title: `ชาติ — การเริ่มเกิดของสมุฏฐาน`,
+        thaiMeaning: `ชาติ หมายถึง การเกิดขึ้นหรือการเริ่มปรากฏของสมุฏฐาน ซึ่งเป็นจุดเริ่มต้นของการพิจารณาความเปลี่ยนแปลงตามกรอบเวชกรรมไทย`,
+        modernConcepts: [
+          `Initiation (การเริ่มต้นของกระบวนการ)`,
+          `Onset (การเริ่มปรากฏของอาการ)`,
+          `Pathological Initiation (การเริ่มต้นของกระบวนการทางพยาธิวิทยา)`
+        ],
+        patho: `กระบวนการเกิดโรคอาจเริ่มจากการสัมผัสปัจจัยก่อโรคหรือสิ่งกระตุ้น เช่น เชื้อจุลชีพ สารก่อภูมิแพ้ การบาดเจ็บ ความผิดปกติของภูมิคุ้มกัน หรือความเปลี่ยนแปลงของการทำงานระดับเซลล์ ปัจจัยเหล่านี้อาจกระตุ้นให้เกิดการตอบสนองทางชีววิทยา ก่อนที่ผู้ป่วยจะเริ่มมีอาการ`,
+        caution: `ชาติไม่ได้หมายถึงการติดเชื้อหรือการเริ่มเกิดพยาธิสภาพระดับเซลล์เสมอไป เพราะเป็นคำที่ใช้ตามระบบการจำแนกสมุฏฐานของคัมภีร์`
+      },
+      chalana: {
+        code: `STAGE 02 · จลนะ`,
+        title: `จลนะ — การเคลื่อนไหวหรือกำเริบของสมุฏฐาน`,
+        thaiMeaning: `จลนะ หมายถึง การเคลื่อนไหวหรือการกำเริบของสมุฏฐาน ซึ่งอาจสัมพันธ์กับการเปลี่ยนแปลงของลักษณะอาการหรือความผิดปกติที่ปรากฏเด่นชัดขึ้น`,
+        modernConcepts: [
+          `Progression (การดำเนินหรือความก้าวหน้าของโรค)`,
+          `Functional Disturbance (ความผิดปกติของการทำงาน)`,
+          `Physiological Dysregulation (การควบคุมทางสรีรวิทยาผิดปกติ)`,
+          `Exacerbation (การกำเริบของอาการ)`
+        ],
+        patho: `เมื่อกระบวนการก่อโรคดำเนินต่อไป อาจเกิดความผิดปกติของการควบคุมการทำงานของเซลล์ เนื้อเยื่อ หรือระบบอวัยวะ ตัวอย่างเช่น การอักเสบอาจทำให้หลั่งสารสื่อกลางการอักเสบ (Inflammatory Mediators) เพิ่มขึ้น ส่งผลให้หลอดเลือดขยายตัว เปลี่ยนแปลงการซึมผ่านผนังหลอดเลือด และเกิดอาการปวด บวม แดง หรือร้อน รวมถึงความผิดปกติของการเคลื่อนไหว การหลั่งสาร หรือระบบประสาทอัตโนมัติ`,
+        caution: `จลนะไม่จำเป็นต้องหมายถึงโรคที่รุนแรงขึ้นเสมอไป และไม่สามารถใช้แทนค่าการตรวจวัดการทำงานของอวัยวะได้โดยตรง`
+      },
+      phinna: {
+        code: `STAGE 03 · ภินนะ`,
+        title: `ภินนะ — การแตกหรือความผิดปกติรุนแรงของสมุฏฐาน`,
+        thaiMeaning: `ภินนะ หมายถึง การแตกหรือการเปลี่ยนแปลงของสมุฏฐานในลักษณะรุนแรงตามกรอบคัมภีร์`,
+        modernConcepts: [
+          `Decompensation (การสูญเสียความสามารถในการชดเชย)`,
+          `Severe Functional Dysfunction (ความผิดปกติของการทำงานอย่างรุนแรง)`,
+          `Organ Dysfunction (การทำงานของอวัยวะผิดปกติ)`,
+          `Structural or Functional Failure (ความล้มเหลวด้านโครงสร้างหรือการทำงาน)`
+        ],
+        patho: `เมื่อความผิดปกติรุนแรงขึ้นจนร่างกายไม่สามารถรักษาสมดุลหรือชดเชยได้เพียงพอ อาจเกิดการสูญเสียหน้าที่ของอวัยวะ ตัวอย่างภาวะที่ใช้ประกอบการเรียนรู้ ได้แก่ Acute Respiratory Failure (ภาวะหายใจล้มเหลวเฉียบพลัน), Circulatory Shock (ภาวะช็อกจากระบบไหลเวียนเลือด), Acute Kidney Injury (ภาวะไตบาดเจ็บเฉียบพลัน) และ Acute Encephalopathy (ภาวะสมองทำงานผิดปกติเฉียบพลัน)`,
+        caution: `คำว่า "แตก" ในบริบทภินนะไม่จำเป็นต้องหมายถึงการฉีกขาดของอวัยวะหรือเนื้อเยื่อทางกายวิภาค และภาวะทางการแพทย์ข้างต้นเป็นเพียงตัวอย่างประกอบการเรียนรู้ ไม่ใช่คำแปลหรือเกณฑ์วินิจฉัยภินนะตามคัมภีร์`
+      }
+    };
+
+    const SEASONS = {
+      kimhan: {
+        name: `คิมหันตฤดู — ฤดูร้อน (ระบบฤดู 3)`,
+        thaiDesc: `เป็นช่วงที่สภาพแวดล้อมมีอุณหภูมิสูง ร่างกายต้องปรับตัวต่อความร้อนตามธรรมชาติ และประเมินร่วมกับธาตุทั้ง 4`,
+        modernFactors: [
+          `Heat Exposure (การสัมผัสความร้อน)`,
+          `Thermoregulation (การควบคุมอุณหภูมิร่างกาย)`,
+          `Sweating (การขับเหงื่อ)`,
+          `Fluid and Electrolyte Balance (สมดุลน้ำและเกลือแร่)`,
+          `Heat-related Illness (การเจ็บป่วยจากความร้อน)`
+        ],
+        note: `ความร้อนสูงอาจทำให้ร่างกายสูญเสียน้ำและเกลือแร่เพิ่มขึ้น โดยเฉพาะผู้สูงอายุ เด็ก และผู้ที่ทำงานกลางแจ้ง อย่างไรก็ตาม ไม่ควรสรุปว่าฤดูร้อนเท่ากับเตโชกำเริบในผู้ป่วยทุกราย`
+      },
+      wasan: {
+        name: `วสันตฤดู — ฤดูฝน (ระบบฤดู 3 ในบริบทไทย)`,
+        thaiDesc: `เป็นช่วงที่มีฝนและความชื้นสูง รวมถึงการเปลี่ยนแปลงของอุณหภูมิและสภาพแวดล้อมรอบตัวผู้ป่วย`,
+        modernFactors: [
+          `Humidity (ความชื้น)`,
+          `Rainfall-related Exposure (การสัมผัสปัจจัยที่สัมพันธ์กับฝน)`,
+          `Infectious Disease Transmission (การแพร่กระจายของโรคติดเชื้อ)`,
+          `Environmental Allergens (สารก่อภูมิแพ้ในสิ่งแวดล้อม)`,
+          `Vector-borne Diseases (โรคที่มีพาหะนำโรค)`
+        ],
+        note: `ในบางพื้นที่ ฤดูฝนอาจสัมพันธ์กับโรคติดเชื้อที่มียุงเป็นพาหะ โรคที่สัมพันธ์กับน้ำท่วม หรือการเปลี่ยนแปลงของสารก่อภูมิแพ้ ทั้งนี้ขึ้นอยู่กับสภาพแวดล้อมและรูปแบบการสัมผัส ไม่ควรระบุว่าฤดูฝนเท่ากับอาโปกำเริบเสมอไป`
+      },
+      heman: {
+        name: `เหมันตฤดู — ฤดูหนาว (ระบบฤดู 3)`,
+        thaiDesc: `เป็นช่วงที่อุณหภูมิลดลง ร่างกายต้องปรับการสร้างและการสูญเสียความร้อนเพื่อรักษาสมดุลภายใน`,
+        modernFactors: [
+          `Cold Exposure (การสัมผัสความเย็น)`,
+          `Peripheral Vasoconstriction (การหดตัวของหลอดเลือดส่วนปลาย)`,
+          `Respiratory Tract Responses (การตอบสนองของทางเดินหายใจ)`,
+          `Seasonal Respiratory Infections (การติดเชื้อทางเดินหายใจตามฤดูกาล)`,
+          `Cardiovascular Stress (ภาระต่อระบบหัวใจและหลอดเลือด)`
+        ],
+        note: `อากาศเย็นอาจกระตุ้นอาการของโรคทางเดินหายใจบางชนิด และอาจเพิ่มภาระต่อระบบหัวใจและหลอดเลือดในผู้ที่มีปัจจัยเสี่ยง`
+      },
+      six: {
+        name: `ระบบฤดู 6 — การแบ่งช่วงเวลาของปีให้ละเอียดขึ้น`,
+        thaiDesc: `เป็นการแบ่งช่วงเวลาของปีให้ละเอียดขึ้นเพื่อพิจารณาความเปลี่ยนแปลงของสภาพอากาศและสมุฏฐาน โดยชื่อเรียกและขอบเขตเวลาอาจต่างกันตามตำราและปฏิทินอ้างอิง จึงควรยึดข้อความของคัมภีร์ฉบับที่ศึกษาเป็นหลัก`,
+        modernFactors: [
+          `Seasonal Transition (ช่วงเปลี่ยนฤดู)`,
+          `Temperature Fluctuation (ความผันผวนของอุณหภูมิ)`,
+          `Humidity Variation (ความแปรปรวนของความชื้น)`,
+          `Photoperiod (ระยะเวลาที่ได้รับแสงในแต่ละวัน)`,
+          `Seasonal Pathogen Circulation (การหมุนเวียนของเชื้อก่อโรคตามฤดูกาล)`,
+          `Seasonal Immune Responses (การตอบสนองของภูมิคุ้มกันตามฤดูกาล)`
+        ],
+        note: `การแบ่งฤดูให้ละเอียดขึ้นอาจช่วยในการบันทึกช่วงเวลาที่อาการกำเริบ แต่ไม่ควรสรุปว่าฤดูทั้ง 6 มีความสัมพันธ์กับกลไกทางชีววิทยาเฉพาะชนิดอย่างตายตัว`
+      }
+    };
+
+    const TIMES = {
+      morning: {
+        label: `เวลาเช้า`,
+        thai: `คัมภีร์ใช้เวลาเช้าเป็นหนึ่งในกรอบช่วงเวลาที่อาการเกิดหรือกำเริบ โดยต้องอ้างอิงการแบ่งเวลาตามระบบของคัมภีร์`,
+        modern: `ในมุมมอง Chronobiology ช่วงเช้าหลังตื่นนอนสัมพันธ์กับวงจร Sleep–Wake Cycle การปรับตัวของระดับฮอร์โมน ความดันโลหิต และระบบประสาทอัตโนมัติ (Autonomic Tone)`,
+        caution: `ไม่ควรนำชั่วโมงนาฬิกาปัจจุบันไปกำหนดแทนขอบเขตเวลาในคัมภีร์โดยไม่มีหลักฐาน`
+      },
+      noon: {
+        label: `เวลากลางวัน`,
+        thai: `เป็นช่วงเวลาที่มีการเปลี่ยนแปลงของสภาวะร่างกายในรอบวันตามระบบกาลสมุฏฐานของคัมภีร์`,
+        modern: `สัมพันธ์กับกระบวนการเผาผลาญ (Metabolism) การทำงานของระบบทางเดินอาหาร (Gastrointestinal Function) และการตอบสนองต่อกิจกรรมในภาวะตื่นภายใต้การกำกับของ SCN และ Peripheral Clocks`,
+        caution: `การเทียบเคียงกับ Chronomedicine เป็นเพียงระดับแนวคิดเพื่อสังเกตจังหวะของอาการและผลต่อยาบางชนิด`
+      },
+      afternoon: {
+        label: `เวลาบ่าย`,
+        thai: `ช่วงเวลาที่คัมภีร์ใช้ติดตามการเปลี่ยนผ่านหรือการกำเริบของสมุฏฐานในช่วงครึ่งหลังของกลางวัน`,
+        modern: `ในระบบ Circadian Timing System อุณหภูมิแกนกลางของร่างกาย (Body Temperature) การทำงานของภูมิคุ้มกัน และสมดุลระบบประสาทอัตโนมัติมีการผันแปรต่อเนื่องตลอด 24 ชั่วโมง`,
+        caution: `ต้องแยกการจำแนกกาลสมุฏฐานตามตำราออกจากการวัดค่าชีวภาพตามนาฬิกาชีววิทยาโดยตรง`
+      },
+      night: {
+        label: `เวลากลางคืน`,
+        thai: `ช่วงเวลาที่คัมภีร์ใช้พิจารณาอาการที่เกิดหรือกำเริบในยามค่ำคืนร่วมกับธาตุ ฤดู และวัย`,
+        modern: `สัมพันธ์กับ Sleep–Wake Cycle การหลั่งฮอร์โมนช่วงกลางคืน การเปลี่ยนแปลงอุณหภูมิร่างกาย และการทำงานของระบบภูมิคุ้มกันในระดับอวัยวะและเนื้อเยื่อส่วนปลาย`,
+        caution: `การประเมินอาการเวลากลางคืนยังคงต้องใช้ประวัติและหลักฐานทางคลินิกประกอบเสมอ`
+      }
+    };
+
+    const AGES = {
+      pathom: {
+        title: `ปฐมวัย — แรกเกิดถึง 16 ปี`,
+        lord: `สมุฏฐานเจ้าเรือน: เสมหะ`,
+        bandX: 40,
+        bandW: 95,
+        thai: `เป็นช่วงที่ร่างกายมีการเจริญเติบโตและพัฒนาอย่างต่อเนื่อง ตามกรอบคัมภีร์กำหนดให้เสมหะเป็นสมุฏฐานเจ้าเรือนของวัยนี้`,
+        modern: [
+          `Growth and Development (การเจริญเติบโตและพัฒนาการ)`,
+          `Organ Maturation (การเจริญสมบูรณ์ของอวัยวะ)`,
+          `Immune System Development (การพัฒนาของระบบภูมิคุ้มกัน)`,
+          `Endocrine Development (การพัฒนาของระบบต่อมไร้ท่อ)`,
+          `Pediatric Pharmacokinetics (เภสัชจลนศาสตร์ในเด็ก)`
+        ],
+        physiology: `ในวัยเด็ก อวัยวะและระบบต่าง ๆ เช่น ระบบประสาท ภูมิคุ้มกัน ทางเดินอาหาร ตับ และไต กำลังเจริญเติบโต ความสามารถในการกำจัดยาหรือสารบางชนิดแตกต่างจากผู้ใหญ่ โดยเฉพาะทารกแรกเกิดและเด็กเล็ก จึงต้องพิจารณาอายุ น้ำหนักตัว และระดับพัฒนาการร่วมด้วย`,
+        caution: `เสมหะเจ้าเรือนเป็นแนวคิดตามคัมภีร์ ไม่ได้หมายความว่าเด็กทุกคนมีเสมหะในทางเดินหายใจมากกว่าผู้ใหญ่ หรือมีความผิดปกติของระบบสารคัดหลั่งเสมอไป`
+      },
+      matchim: {
+        title: `มัชฌิมวัย — อายุ 16–30 ปี`,
+        lord: `สมุฏฐานเจ้าเรือน: ปิตตะ`,
+        bandX: 135,
+        bandW: 90,
+        thai: `เป็นช่วงวัยที่คัมภีร์กำหนดให้ปิตตะเป็นสมุฏฐานเจ้าเรือน เพื่อใช้ประกอบการวิเคราะห์ลักษณะการเปลี่ยนแปลงและความผิดปกติของร่างกาย`,
+        modern: [
+          `Endocrine Regulation (การควบคุมของระบบต่อมไร้ท่อ)`,
+          `Metabolic Regulation (การควบคุมกระบวนการเผาผลาญ)`,
+          `Reproductive Physiology (สรีรวิทยาระบบสืบพันธุ์)`,
+          `Musculoskeletal Function (การทำงานของกล้ามเนื้อและกระดูก)`,
+          `Physiological Reserve (ความสามารถสำรองทางสรีรวิทยา)`
+        ],
+        physiology: `ช่วงวัยนี้โดยทั่วไปเป็นระยะที่ระบบอวัยวะหลายระบบเจริญสมบูรณ์แล้ว และมีการทำงานด้านการสืบพันธุ์ การใช้พลังงาน และการตอบสนองต่อกิจกรรมทางกายต่างจากวัยเด็ก แต่ความสามารถของร่างกายยังขึ้นอยู่กับสุขภาพพื้นฐาน พันธุกรรม โภชนาการ การออกกำลังกาย และสิ่งแวดล้อม`,
+        caution: `ปิตตะเจ้าเรือนไม่ได้หมายความว่าบุคคลอายุ 16–30 ปีมีอุณหภูมิร่างกายสูงกว่า หรือมีอัตราการเผาผลาญสูงกว่าทุกช่วงวัยเสมอไป`
+      },
+      patchim: {
+        title: `ปัจฉิมวัย — อายุ 30 ปีขึ้นไป`,
+        lord: `สมุฏฐานเจ้าเรือน: วาตะ`,
+        bandX: 225,
+        bandW: 115,
+        thai: `ปัจฉิมวัยตามการแบ่งช่วงอายุที่ระบุในคัมภีร์เริ่มตั้งแต่อายุ 30 ปีขึ้นไป โดยกำหนดให้วาตะเป็นสมุฏฐานเจ้าเรือน`,
+        modern: [
+          `Biological Aging (กระบวนการสูงวัยทางชีววิทยา)`,
+          `Neuromuscular Function (การทำงานของระบบประสาทและกล้ามเนื้อ)`,
+          `Age-related Physiological Changes (การเปลี่ยนแปลงทางสรีรวิทยาตามวัย)`,
+          `Organ Reserve (ความสามารถสำรองของอวัยวะ)`,
+          `Pharmacokinetic Changes (การเปลี่ยนแปลงทางเภสัชจลนศาสตร์)`
+        ],
+        physiology: `เมื่ออายุเพิ่มขึ้น การทำงานของอวัยวะบางระบบอาจเปลี่ยนแปลงอย่างค่อยเป็นค่อยไป เช่น มวลกล้ามเนื้อ ความยืดหยุ่นของหลอดเลือด ความสามารถในการปรับตัวต่อความเครียดทางสรีรวิทยา และการทำงานของไต อย่างไรก็ตาม การเปลี่ยนแปลงเหล่านี้ไม่ได้เริ่มพร้อมกันที่อายุ 30 ปี และไม่ได้เกิดในระดับเดียวกันในทุกบุคคล`,
+        caution: `การเริ่มที่อายุ 30 ปีเป็นระบบจำแนกตามเวชกรรมไทย ไม่ตรงกับเกณฑ์วัยสูงอายุของการแพทย์ปัจจุบัน และวาตะเจ้าเรือนไม่ได้หมายความว่าผู้มีอายุ 30 ปีขึ้นไปมีโรคระบบประสาทหรือความผิดปกติของการเคลื่อนไหวโดยอัตโนมัติ`
+      }
+    };
+
+    const QUIZZES = [
+      {
+        id: `q1`,
+        prompt: `ข้อใดอธิบายความสัมพันธ์ระหว่าง "ธาตุสมุฏฐาน" กับระบบอวัยวะทางการแพทย์ปัจจุบันได้ถูกต้องที่สุด?`,
+        options: [
+          { key: `a`, label: `เตโชธาตุเทียบเท่ากับต่อมไทรอยด์และถุงน้ำดีโดยตรง` },
+          { key: `b`, label: `ใช้เปรียบเทียบเชิงแนวคิดกับโครงสร้างและหน้าที่ แต่ไม่เทียบตรงกับอวัยวะหนึ่งเดียว` },
+          { key: `c`, label: `ความผิดปกติของปถวีธาตุยืนยันว่ามีรอยโรคทางกายวิภาคเสมอ` }
+        ],
+        correct: `b`,
+        explain: `คัมภีร์ระบุชัดเจนว่าธาตุสมุฏฐานใช้เป็นกรอบวิเคราะห์โครงสร้าง สารน้ำ การเคลื่อนไหว และความร้อนในเชิงแนวคิด แต่ไม่สามารถเทียบธาตุแต่ละชนิดกับระบบอวัยวะหรือยืนยันรอยโรคทางกายวิภาคโดยตรง`
+      },
+      {
+        id: `q2`,
+        prompt: `การแบ่ง "ปัจฉิมวัย" ที่อายุ 30 ปีขึ้นไป (วาตะเจ้าเรือน) มีความหมายอย่างไรในการเทียบกับการแพทย์ปัจจุบัน?`,
+        options: [
+          { key: `a`, label: `เป็นเกณฑ์จำแนกช่วงวัยตามกรอบคัมภีร์ ไม่ตรงกับเกณฑ์วัยสูงอายุทางการแพทย์ปัจจุบัน` },
+          { key: `b`, label: `หมายความว่าอวัยวะเสื่อมและมีโรคระบบประสาททุกคนเมื่ออายุครบ 30 ปี` },
+          { key: `c`, label: `ใช้แทนค่าการตรวจการทำงานของไตและเภสัชจลนศาสตร์ได้ทันที` }
+        ],
+        correct: `a`,
+        explain: `การแบ่งอายุ แรกเกิด–16 ปี, 16–30 ปี และ 30 ปีขึ้นไป เป็นกรอบจำแนกตามเวชกรรมไทย การเปลี่ยนแปลงทางสรีรวิทยาและ Organ Reserve ในความจริงเกิดขึ้นอย่างค่อยเป็นค่อยไปและต่างกันในแต่ละบุคคล`
+      },
+      {
+        id: `q3`,
+        prompt: `คำว่า "แตก" ในระยะ "ภินนะ" ของพลวัต ชาติ–จลนะ–ภินนะ หมายถึงข้อใด?`,
+        options: [
+          { key: `a`, label: `การฉีกขาดของอวัยวะหรือเนื้อเยื่อทางกายวิภาคเท่านั้น` },
+          { key: `b`, label: `ทุกโรคต้องเริ่มจากชาติ ผ่านจลนะ และจบที่ภินนะตามลำดับเสมอ` },
+          { key: `c`, label: `การเปลี่ยนแปลงของสมุฏฐานอย่างรุนแรง เทียบเคียงเชิงแนวคิดกับ Decompensation หรือ Organ Dysfunction` }
+        ],
+        correct: `c`,
+        explain: `ภินนะหมายถึงความผิดปกติรุนแรงของสมุฏฐาน ไม่จำเป็นต้องเป็นการฉีกขาดทางกายวิภาค และแผนผัง ชาติ–จลนะ–ภินนะ เป็นลำดับเพื่อการเรียนรู้ ไม่ได้หมายความว่าทุกโรคต้องผ่านครบทั้งสามระยะตามลำดับเสมอไป`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & RENDER FUNCTIONS (Hoisted function declarations for inline handlers)
+    // =========================================================================
+
+    function selectPillar(key) {
+      const data = PILLARS[key];
+      if (!data) return;
+
+      const keys = [`thatu`, `ruedu`, `ayu`, `kan`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`pillar-btn-` + k);
+        if (btn) {
+          const active = (k === key);
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+        const svgGroup = document.getElementById(`svg-pillar-` + k);
+        if (svgGroup) {
+          const rect = svgGroup.querySelector(`rect`);
+          const texts = svgGroup.querySelectorAll(`text`);
+          const active = (k === key);
+          if (rect) {
+            rect.setAttribute(`fill`, active ? `var(--primary)` : `var(--background)`);
+            rect.setAttribute(`stroke-width`, active ? `1.5` : `1`);
+          }
+          if (texts[0]) texts[0].setAttribute(`fill`, active ? `var(--on-primary)` : `var(--on-surface)`);
+          if (texts[1]) texts[1].setAttribute(`fill`, active ? `var(--on-primary)` : `var(--secondary)`);
+        }
+      });
+
+      const panel = document.getElementById(`pillar-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="mono-en">` + data.code + `</span>
+          <h3 class="title-sm" style="margin-top: var(--space-xs); font-size: var(--subhead-size);">` + data.title + `</h3>
+        </div>
+        <div class="compare-grid">
+          <div class="washi-card is-moss">
+            <span class="mono-en">TRADITIONAL LENS</span>
+            <div class="note">สิ่งที่คัมภีร์ใช้พิจารณา</div>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: 1.15rem; font-size: 0.9375rem; line-height: 1.6;">
+              ` + data.thaiItems.map(function (i) { return `<li>` + i + `</li>`; }).join(``) + `
+            </ul>
+          </div>
+          <div class="washi-card">
+            <span class="mono-en">MODERN PHYSIOLOGY</span>
+            <div class="note">สิ่งที่เปรียบเทียบในปัจจุบัน</div>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: 1.15rem; font-size: 0.9375rem; line-height: 1.6;">
+              ` + data.modernItems.map(function (i) { return `<li>` + i + `</li>`; }).join(``) + `
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-note is-caution">
+          <span class="boundary-label">ขอบเขตการเชื่อมโยงจากคัมภีร์</span>
+          <p style="font-size: 0.9375rem; line-height: 1.6;">` + data.caution + `</p>
+        </div>
+      `;
+    }
+
+    function updateSynthesis() {
+      const ageEl = document.getElementById(`sim-age`);
+      const seasonEl = document.getElementById(`sim-season`);
+      const timeEl = document.getElementById(`sim-time`);
+      const elEl = document.getElementById(`sim-element`);
+      const out = document.getElementById(`sim-output`);
+      if (!ageEl || !seasonEl || !timeEl || !elEl || !out) return;
+
+      const ageMap = {
+        pathom: { label: `ปฐมวัย (0–16 ปี)`, lord: `เสมหะเจ้าเรือน`, modern: `กำลังอยู่ในช่วง Organ Maturation, พัฒนาการภูมิคุ้มกัน และเภสัชจลนศาสตร์ในเด็ก` },
+        matchim: { label: `มัชฌิมวัย (16–30 ปี)`, lord: `ปิตตะเจ้าเรือน`, modern: `ระบบอวัยวะส่วนใหญ่เจริญสมบูรณ์ พิจารณาความสมดุลต่อมไร้ท่อและกำลังสำรองทางสรีรวิทยา` },
+        patchim: { label: `ปัจฉิมวัย (30 ปี+)`, lord: `วาตะเจ้าเรือน`, modern: `ประเมินการเปลี่ยนแปลงตามวัย ความยืดหยุ่นหลอดเลือด มวลกล้ามเนื้อ และ Organ Reserve` }
+      };
+      const seasonMap = {
+        kimhan: { label: `คิมหันตฤดู (ฤดูร้อน)`, modern: `ประเมิน Heat Exposure, การขับเหงื่อ และสมดุลน้ำ–เกลือแร่` },
+        wasan: { label: `วสันตฤดู (ฤดูฝน)`, modern: `ประเมินความชื้น การแพร่เชื้อตามฤดูกาล พาหะนำโรค และสารก่อภูมิแพ้` },
+        heman: { label: `เหมันตฤดู (ฤดูหนาว)`, modern: `ประเมิน Cold Exposure การหดตัวหลอดเลือดส่วนปลาย และการตอบสนองทางเดินหายใจ` }
+      };
+      const timeMap = {
+        morning: { label: `เวลาเช้า`, modern: `สัมพันธ์กับวงจร Sleep–Wake Cycle และการหลั่งฮอร์โมนช่วงตื่น` },
+        noon: { label: `เวลากลางวัน`, modern: `สัมพันธ์กับอัตราการเผาผลาญและการทำงานของทางเดินอาหาร` },
+        afternoon: { label: `เวลาบ่าย`, modern: `สัมพันธ์กับการเปลี่ยนแปลงอุณหภูมิกายและระบบประสาทอัตโนมัติ` },
+        night: { label: `เวลากลางคืน`, modern: `สัมพันธ์กับการควบคุมโดย SCN วงจรหลับ และการทำงานของภูมิคุ้มกัน` }
+      };
+      const elementMap = {
+        techo: { label: `เตโชธาตุ (สันตัปปัคคี–ปริทัยหัคคี–ชิรณัคคี–ปริณามัคคี)`, modern: `Thermoregulation, การสร้างความร้อน, ระบบย่อยอาหาร และ Cellular Metabolism` },
+        wayo: { label: `วาโยธาตุ (ฉกาลวาโย / หทัย–สัตถก–สุมนาวาตะ)`, modern: `Motor Control, ประสาทอัตโนมัติ, GI Motility และกลศาสตร์การหายใจ` },
+        apo: { label: `อาโปธาตุ (ทวาทศอาโป / ศอ–อุระ–คูถเสมหะ)`, modern: `Fluid Balance, สรีรวิทยาเลือด เยื่อบุเมือก และระบบหลั่งสาร` },
+        pathawi: { label: `ปถวีธาตุ (วีสติปถวี / หทัยวัตถุ–อุทริยะ–กรีสะ)`, modern: `Anatomy, โครงสร้างอวัยวะ กล้ามเนื้อกระดูก และการขับถ่ายกากอาหาร` }
+      };
+
+      const a = ageMap[ageEl.value] || ageMap.matchim;
+      const s = seasonMap[seasonEl.value] || seasonMap.wasan;
+      const t = timeMap[timeEl.value] || timeMap.night;
+      const e = elementMap[elEl.value] || elementMap.apo;
+
+      out.innerHTML = `
+        <div class="sim-panel is-thai">
+          <span class="mono-en">THAI TRADITIONAL SYNTHESIS</span>
+          <h3 class="title-sm" style="font-size: 1.0625rem;">การประกอบพิกัดสมุฏฐานทั้ง 4 ด้าน</h3>
+          <p style="font-size: 0.9375rem; line-height: 1.65;">
+            ผู้ป่วยอยู่ในช่วง <strong>` + a.label + `</strong> มี <strong>` + a.lord + `</strong> เป็นฐาน ร่วมกับบริบท <strong>` + s.label + `</strong> อาการเด่นช่วง <strong>` + t.label + `</strong> และแสดงลักษณะทาง <strong>` + e.label + `</strong>
+          </p>
+          <p style="font-size: 0.875rem; color: var(--secondary); line-height: 1.55;">
+            หลักคัมภีร์: พิจารณาสภาวะกำเริบ หย่อน หรือพิการของสมุฏฐานร่วมกันทั้ง 4 พิกัด โดยไม่ตัดสินจากสมุฏฐานเจ้าเรือนหรือฤดูเพียงอย่างเดียว
+          </p>
+        </div>
+        <div class="sim-panel is-modern">
+          <span class="mono-en">MODERN PHYSIOLOGICAL MAPPING</span>
+          <h3 class="title-sm" style="font-size: 1.0625rem;">ตัวแปรทางสรีรวิทยาและจังหวะชีวภาพที่ควรพิจารณาร่วม</h3>
+          <ul style="margin: var(--space-xs) 0 0; padding-left: 1.15rem; font-size: 0.9375rem; line-height: 1.6;">
+            <li><strong>ปัจจัยวัย:</strong> ` + a.modern + `</li>
+            <li><strong>ปัจจัยฤดู:</strong> ` + s.modern + `</li>
+            <li><strong>ปัจจัยเวลา (Chronobiology):</strong> ` + t.modern + `</li>
+            <li><strong>หน้าที่/โครงสร้าง:</strong> ` + e.modern + `</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function selectElement(key) {
+      const data = ELEMENTS[key];
+      if (!data) return;
+
+      const keys = [`techo`, `wayo`, `apo`, `pathawi`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`el-btn-` + k);
+        if (btn) {
+          const active = (k === key);
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      });
+
+      const panel = document.getElementById(`element-explorer-panel`);
+      if (!panel) return;
+
+      const subListHtml = data.subItems.map(function (item, idx) {
+        return `<div class="element-item"><span class="element-num">` + String(idx + 1).padStart(2, `0`) + `</span><span><strong>` + item.name + `</strong> — ` + item.desc + `</span></div>`;
+      }).join(``);
+
+      const keyCardsHtml = data.keyItems.map(function (k) {
+        return `
+          <div class="washi-card" style="background: var(--background); border-left: var(--rule-sumi-left);">
+            <div class="title-sm" style="font-size: 1.0625rem;">` + k.name + `</div>
+            <p style="font-size: 0.9375rem; line-height: 1.6;">` + k.thai + `</p>
+            <p style="font-size: 0.9375rem; line-height: 1.6; color: var(--secondary);"><strong>มุมมองปัจจุบัน:</strong> ` + k.modern + `</p>
+            <p style="font-size: 0.875rem; line-height: 1.55; color: var(--tertiary);"><strong>ข้อควรระวัง:</strong> ` + k.caution + `</p>
+          </div>
+        `;
+      }).join(``);
+
+      const tagsHtml = data.modernTags.map(function (t) {
+        return `<span class="kiln-tag">` + t + `</span>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="specimen-box">
+          <div>
+            <span class="mono-en">` + data.code + `</span>
+            <h3 class="title-sm" style="margin-top: var(--space-xs); font-size: var(--subhead-size);">` + data.name + `</h3>
+            <p style="margin-top: var(--space-xs); font-size: 0.9375rem; color: var(--on-surface-variant);">` + data.summary + `</p>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-sm); color: var(--secondary);">` + data.subTitle + `</div>
+            <div class="element-chip-grid">` + subListHtml + `</div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">คำเทียบเคียงทางการแพทย์ปัจจุบัน</div>
+            <div class="tag-list">` + tagsHtml + `</div>
+          </div>
+        </div>
+        <div class="specimen-box">
+          <div class="field-label" style="color: var(--secondary);">` + data.keyTitle + `</div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            ` + keyCardsHtml + `
+          </div>
+          <div class="boundary-note">
+            <span class="boundary-label">หลักการวิเคราะห์ประจำกองธาตุ</span>
+            <p style="font-size: 0.9375rem; line-height: 1.6;">` + data.overallNote + `</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildLedgerRows() {
+      const rows = [];
+      const order = [
+        { key: `techo`, label: `เตโชธาตุ` },
+        { key: `wayo`, label: `วาโยธาตุ` },
+        { key: `apo`, label: `อาโปธาตุ` },
+        { key: `pathawi`, label: `ปถวีธาตุ` }
+      ];
+      order.forEach(function (group) {
+        const items = ELEMENTS[group.key].subItems;
+        items.forEach(function (item, idx) {
+          rows.push({
+            group: group.label,
+            num: idx + 1,
+            name: item.name,
+            desc: item.desc
+          });
+        });
+      });
+      return rows;
+    }
+
+    const ALL_42_ROWS = buildLedgerRows();
+
+    function filterLedger() {
+      const searchEl = document.getElementById(`ledger-search`);
+      const filterEl = document.getElementById(`ledger-filter`);
+      const tbody = document.getElementById(`ledger-tbody`);
+      if (!searchEl || !filterEl || !tbody) return;
+
+      const query = searchEl.value.trim().toLowerCase();
+      const group = filterEl.value;
+
+      const matched = ALL_42_ROWS.filter(function (row) {
+        const groupOk = (group === `all` || row.group === group);
+        const textOk = (!query || row.name.toLowerCase().includes(query) || row.desc.toLowerCase().includes(query) || row.group.toLowerCase().includes(query));
+        return groupOk && textOk;
+      });
+
+      if (matched.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color: var(--on-surface-variant);">ไม่พบองค์ประกอบที่ตรงกับคำค้นหา — ลองล้างคำค้นหรือเลือก "ทั้งหมด (42 ประการ)"</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = matched.map(function (r) {
+        return `
+          <tr>
+            <td style="font-weight: 500; color: var(--secondary); white-space: nowrap;">` + r.group + `</td>
+            <td style="font-family: var(--font-label); font-variant-numeric: tabular-nums;">` + String(r.num).padStart(2, `0`) + `</td>
+            <td style="font-weight: 600;">` + r.name + `</td>
+            <td>` + r.desc + `</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function selectStage(key) {
+      const data = STAGES[key];
+      if (!data) return;
+
+      const keys = [`chati`, `chalana`, `phinna`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`stage-btn-` + k);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+
+        const svgNode = document.getElementById(`svg-stage-` + k);
+        if (svgNode) {
+          const circle = svgNode.querySelector(`circle`);
+          const texts = svgNode.querySelectorAll(`text`);
+          const active = (k === key);
+          const strokeColor = (k === `phinna`) ? `var(--tertiary)` : `var(--secondary)`;
+          if (circle) {
+            circle.setAttribute(`r`, active ? `11` : `9`);
+            circle.setAttribute(`fill`, active ? strokeColor : `var(--background)`);
+            circle.setAttribute(`stroke`, active ? `var(--background)` : strokeColor);
+          }
+          if (texts[0]) {
+            texts[0].setAttribute(`fill`, active ? `var(--on-primary)` : (k === `phinna` ? `var(--tertiary)` : `var(--on-surface)`));
+          }
+        }
+      });
+
+      const panel = document.getElementById(`stage-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="mono-en">` + data.code + `</span>
+          <h3 class="title-sm" style="margin-top: var(--space-xs); font-size: var(--subhead-size);">` + data.title + `</h3>
+        </div>
+        <div class="washi-card is-moss">
+          <div class="note">ความหมายตามคัมภีร์</div>
+          <p style="font-size: 0.9375rem; line-height: 1.65;">` + data.thaiMeaning + `</p>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom: var(--space-xs);">แนวคิดทางการแพทย์ปัจจุบันที่อาจนำมาเปรียบเทียบ</div>
+          <div class="tag-list">` + data.modernConcepts.map(function (c) { return `<span class="kiln-tag">` + c + `</span>`; }).join(``) + `</div>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom: var(--space-xs);">คำอธิบายทางพยาธิสรีรวิทยา</div>
+          <p style="font-size: 0.9375rem; line-height: 1.68;">` + data.patho + `</p>
+        </div>
+        <div class="boundary-note is-caution">
+          <span class="boundary-label">ขอบเขตการตีความ</span>
+          <p style="font-size: 0.9375rem; line-height: 1.6;">` + data.caution + `</p>
+        </div>
+      `;
+    }
+
+    function selectSeason(key) {
+      const data = SEASONS[key];
+      if (!data) return;
+
+      const keys = [`kimhan`, `wasan`, `heman`, `six`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`season-btn-` + k);
+        if (btn) {
+          const active = (k === key);
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        }
+      });
+
+      const panel = document.getElementById(`season-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <div class="compare-grid" style="margin-top: var(--space-sm);">
+          <div class="washi-card">
+            <div class="title-sm" style="font-size: 1.0625rem;">` + data.name + `</div>
+            <p style="font-size: 0.9375rem; line-height: 1.65;">` + data.thaiDesc + `</p>
+          </div>
+          <div class="washi-card is-moss">
+            <div class="note">การเชื่อมโยงกับการแพทย์ปัจจุบัน</div>
+            <ul style="margin: var(--space-xs) 0 0; padding-left: 1.15rem; font-size: 0.9375rem; line-height: 1.6;">
+              ` + data.modernFactors.map(function (f) { return `<li>` + f + `</li>`; }).join(``) + `
+            </ul>
+          </div>
+        </div>
+        <div class="boundary-note is-caution" style="margin-top: var(--space-md);">
+          <span class="boundary-label">ข้อควรระวังในการประยุกต์ใช้</span>
+          <p style="font-size: 0.9375rem; line-height: 1.6;">` + data.note + `</p>
+        </div>
+      `;
+    }
+
+    function selectTime(key) {
+      const data = TIMES[key];
+      if (!data) return;
+
+      const keys = [`morning`, `noon`, `afternoon`, `night`];
+      keys.forEach(function (k) {
+        const node = document.getElementById(`svg-time-` + k);
+        if (node) {
+          const rect = node.querySelector(`rect`);
+          const texts = node.querySelectorAll(`text`);
+          const active = (k === key);
+          if (rect) {
+            rect.setAttribute(`fill`, active ? `var(--primary)` : `var(--background)`);
+            rect.setAttribute(`stroke-width`, active ? `1.5` : `1`);
+          }
+          if (texts[0]) texts[0].setAttribute(`fill`, active ? `var(--on-primary)` : `var(--on-surface)`);
+          if (texts[1]) texts[1].setAttribute(`fill`, active ? `var(--on-primary)` : `var(--secondary)`);
+        }
+      });
+
+      const panel = document.getElementById(`time-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="mono-en">CIRCADIAN &amp; KAN SAMUTTHAN</span>
+          <h3 class="title-sm" style="margin-top: var(--space-xs); font-size: var(--subhead-size);">` + data.label + `</h3>
+        </div>
+        <div class="washi-card is-moss">
+          <div class="note">กรอบกาลสมุฏฐานในคัมภีร์</div>
+          <p style="font-size: 0.9375rem; line-height: 1.65;">` + data.thai + `</p>
+        </div>
+        <div class="washi-card">
+          <div class="note">เทียบเคียง Chronobiology &amp; Chronomedicine</div>
+          <p style="font-size: 0.9375rem; line-height: 1.65;">` + data.modern + `</p>
+        </div>
+        <div class="boundary-note is-caution">
+          <span class="boundary-label">หมายเหตุเชิงระเบียบวิธี</span>
+          <p style="font-size: 0.9375rem; line-height: 1.6;">` + data.caution + `</p>
+        </div>
+      `;
+    }
+
+    function selectAge(key) {
+      const data = AGES[key];
+      if (!data) return;
+
+      const keys = [`pathom`, `matchim`, `patchim`];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`age-btn-` + k);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      const band = document.getElementById(`age-band-highlight`);
+      if (band) {
+        band.setAttribute(`x`, String(data.bandX));
+        band.setAttribute(`width`, String(data.bandW));
+      }
+
+      const panel = document.getElementById(`age-detail-panel`);
+      if (!panel) return;
+      panel.innerHTML = `
+        <div>
+          <span class="mono-en">` + data.lord + `</span>
+          <h3 class="title-sm" style="margin-top: var(--space-xs); font-size: var(--subhead-size);">` + data.title + `</h3>
+          <p style="margin-top: var(--space-xs); font-size: 0.9375rem; line-height: 1.65;">` + data.thai + `</p>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom: var(--space-xs);">แนวคิดทางการแพทย์ปัจจุบันที่เทียบเคียงได้</div>
+          <div class="tag-list">` + data.modern.map(function (m) { return `<span class="kiln-tag">` + m + `</span>`; }).join(``) + `</div>
+        </div>
+        <div class="washi-card">
+          <div class="note">หลักการทางสรีรวิทยา</div>
+          <p style="font-size: 0.9375rem; line-height: 1.65;">` + data.physiology + `</p>
+        </div>
+        <div class="boundary-note is-caution">
+          <span class="boundary-label">ข้อควรระวัง</span>
+          <p style="font-size: 0.9375rem; line-height: 1.6;">` + data.caution + `</p>
+        </div>
+      `;
+    }
+
+    function renderQuizzes() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZZES.map(function (q, idx) {
+        const optsHtml = q.options.map(function (opt) {
+          return `<button type="button" class="kiln-btn" id="quiz-btn-` + q.id + `-` + opt.key + `" aria-pressed="false" onclick="answerQuiz('` + q.id + `', '` + opt.key + `')">` + opt.label + `</button>`;
+        }).join(``);
+
+        return `
+          <article class="quiz-card">
+            <span class="mono-en">CHECK ` + String(idx + 1).padStart(2, `0`) + `</span>
+            <h3 class="title-sm" style="font-size: 1.0625rem;">` + q.prompt + `</h3>
+            <div class="quiz-options">` + optsHtml + `</div>
+            <div class="quiz-feedback" id="quiz-fb-` + q.id + `" hidden></div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qId, choiceKey) {
+      const q = QUIZZES.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      q.options.forEach(function (opt) {
+        const btn = document.getElementById(`quiz-btn-` + qId + `-` + opt.key);
+        if (btn) {
+          const picked = (opt.key === choiceKey);
+          btn.classList.toggle(`is-active`, picked);
+          btn.setAttribute(`aria-pressed`, picked ? `true` : `false`);
+        }
+      });
+
+      const fb = document.getElementById(`quiz-fb-` + qId);
+      if (!fb) return;
+      const isRight = (choiceKey === q.correct);
+      fb.hidden = false;
+      fb.classList.remove(`is-correct`, `is-review`);
+      fb.classList.add(isRight ? `is-correct` : `is-review`);
+      fb.innerHTML = `<strong>` + (isRight ? `ถูกต้อง:` : `ทบทวนแนวคิด:`) + `</strong> ` + q.explain;
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.folio-section`);
+      if (!sections.length) return;
+
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(function (sec) { sec.classList.add(`is-visible`); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function (sec) {
+        sec.classList.add(`reveal-ready`);
+        observer.observe(sec);
+      });
+    }
+
+    function initKeyboardSvgNodes() {
+      const svgNodes = document.querySelectorAll(`.svg-node`);
+      svgNodes.forEach(function (node) {
+        node.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            node.dispatchEvent(new MouseEvent(`click`, { bubbles: true }));
+          }
+        });
+      });
+    }
+
+    // Initialize interactive views
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectPillar(`thatu`);
+      updateSynthesis();
+      selectElement(`techo`);
+      filterLedger();
+      selectStage(`chati`);
+      selectSeason(`kimhan`);
+      selectTime(`morning`);
+      selectAge(`pathom`);
+      renderQuizzes();
+      initScrollReveal();
+      initKeyboardSvgNodes();
+    });
+  </script>
+</body>
+</html>
